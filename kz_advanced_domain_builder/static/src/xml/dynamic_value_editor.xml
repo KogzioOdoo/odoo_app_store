@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t t-name="kz_advanced_domain_builder.DynamicValueEditor">
+
+        <div class="d-flex flex-wrap align-items-center gap-2 w-100">
+
+            <select
+                class="form-select form-select-sm w-auto"
+                t-att-value="selectedValue"
+                t-on-change="onSelect">
+
+                <option value="">
+                    Select Record
+                </option>
+
+                <t t-foreach="options"
+                   t-as="option"
+                   t-key="option.value">
+
+                    <option
+                        t-att-value="option.value"
+                        t-att-selected="selectedValue === option.value">
+
+                        <t t-esc="option.label"/>
+
+                    </option>
+
+                </t>
+
+            </select>
+
+            <div t-if="!selectedOption"
+                 class="flex-grow-1">
+
+                <t t-component="props.nativeComponent"
+                   t-props="props.nativeProps"/>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>

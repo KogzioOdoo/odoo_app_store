@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_domain_builder"
+            model="ir.module.category">
+        <field name="name">Domain Builder</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="privilege_domain_builder"
+            model="res.groups.privilege">
+        <field name="name">Domain Builder</field>
+        <field name="category_id"
+               ref="module_category_domain_builder"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_domain_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id"
+               ref="privilege_domain_builder"/>
+        <field name="sequence">10</field>
+        <field name="implied_ids"
+               eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_domain_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id"
+               ref="privilege_domain_builder"/>
+        <field name="sequence">20</field>
+        <field name="implied_ids"
+               eval="[(4, ref('group_domain_user'))]"/>
+    </record>
+
+    <!-- Global Multi-Company Restriction -->
+    <record id="rule_domain_company" model="ir.rule">
+        <field name="name">Domain Builder: Multi-Company</field>
+        <field name="model_id"
+               ref="model_domain_configuration"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- User Read Access -->
+    <record id="rule_domain_user_read" model="ir.rule">
+        <field name="name">Domain Builder: Read Shared Domains</field>
+        <field name="model_id"
+               ref="model_domain_configuration"/>
+        <field name="groups"
+               eval="[(4, ref('group_domain_user'))]"/>
+        <field name="domain_force">
+            ['|', '|', '|',
+                ('owner_id', '=', user.id),
+                '&amp;',
+                    ('visibility', '=', 'users'),
+                    ('shared_user_ids', 'in', [user.id]),
+                '&amp;',
+                    ('visibility', '=', 'groups'),
+                    ('shared_group_ids', 'in', user.all_group_ids.ids),
+                ('visibility', '=', 'company')
+            ]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Owner Modification Access -->
+    <record id="rule_domain_owner_manage" model="ir.rule">
+        <field name="name">Domain Builder: Owner Management</field>
+        <field name="model_id"
+               ref="model_domain_configuration"/>
+        <field name="groups"
+               eval="[(4, ref('group_domain_user'))]"/>
+        <field name="domain_force">
+            [('owner_id', '=', user.id)]
+        </field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Administrator Access -->
+    <record id="rule_domain_manager" model="ir.rule">
+        <field name="name">Domain Builder: Administrator Access</field>
+        <field name="model_id"
+               ref="model_domain_configuration"/>
+        <field name="groups"
+               eval="[(4, ref('group_domain_manager')),
+                      (4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_domain_revision_company" model="ir.rule">
+        <field name="name">Domain Revision: Company</field>
+        <field name="model_id" ref="model_domain_revision"/>
+        <field name="domain_force">
+            [('configuration_id.company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <record id="rule_domain_revision_user" model="ir.rule">
+        <field name="name">Domain Revision: Owner</field>
+        <field name="model_id" ref="model_domain_revision"/>
+        <field name="groups"
+               eval="[(4, ref('group_domain_user'))]"/>
+        <field name="domain_force">
+            [('configuration_id.owner_id', '=', user.id)]
+        </field>
+    </record>
+
+    <record id="rule_domain_revision_manager" model="ir.rule">
+        <field name="name">Domain Revision: Manager</field>
+        <field name="model_id" ref="model_domain_revision"/>
+        <field name="groups"
+               eval="[(4, ref('group_domain_manager')),
+                      (4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+</odoo>

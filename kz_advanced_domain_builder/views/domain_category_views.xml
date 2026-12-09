@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_domain_category_list" model="ir.ui.view">
+        <field name="name">domain.category.list</field>
+        <field name="model">domain.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_domain_category_form" model="ir.ui.view">
+        <field name="name">domain.category.form</field>
+        <field name="model">domain.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_domain_category" model="ir.actions.act_window">
+        <field name="name">Domain Categories</field>
+        <field name="res_model">domain.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

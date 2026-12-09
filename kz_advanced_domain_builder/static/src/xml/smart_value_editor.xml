@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t t-name="kz_advanced_domain_builder.SmartValueEditor"
+       t-inherit="web.TreeEditor.Input"
+       t-inherit-mode="primary">
+
+        <xpath expr="//input" position="attributes">
+
+            <attribute name="t-att-value">
+                state.inputValue
+            </attribute>
+
+            <attribute name="t-on-input">
+                onInput
+            </attribute>
+
+            <attribute name="t-on-change">
+                onChange
+            </attribute>
+
+            <attribute name="autocomplete">
+                off
+            </attribute>
+
+        </xpath>
+
+        <xpath expr="//input" position="after">
+
+            <div t-if="state.suggestions.length"
+                 class="border rounded shadow-sm mt-1 bg-view">
+
+                <t t-foreach="state.suggestions"
+                   t-as="suggestion"
+                   t-key="suggestion">
+
+                    <button type="button"
+                            class="btn btn-light w-100 text-start"
+                            t-on-mousedown.prevent="() => this.selectValue(suggestion)">
+
+                        <t t-esc="suggestion"/>
+
+                    </button>
+
+                </t>
+
+            </div>
+
+        </xpath>
+
+    </t>
+
+    <t t-name="kz_advanced_domain_builder.SmartMultiValueEditor">
+
+        <div class="w-100">
+
+            <div class="d-flex flex-wrap align-items-center gap-1">
+
+                <t t-foreach="values"
+                   t-as="value"
+                   t-key="value_index">
+
+                    <span class="badge rounded-pill text-bg-secondary d-inline-flex align-items-center gap-1">
+
+                        <t t-esc="value"/>
+
+                        <button type="button"
+                                class="btn btn-link p-0 text-reset"
+                                title="Remove value"
+                                aria-label="Remove value"
+                                t-on-click.stop="() => this.removeValue(value)">
+
+                            <i class="fa fa-times"/>
+
+                        </button>
+
+                    </span>
+
+                </t>
+
+                <input type="text"
+                       class="o_input flex-grow-1"
+                       style="min-width: 100px; width: 0;"
+                       placeholder="Search or press Enter to add"
+                       autocomplete="off"
+                       t-att-value="state.inputValue"
+                       t-on-input="onInput"
+                       t-on-keydown="onKeydown"
+                       t-on-blur="onBlur"/>
+
+            </div>
+
+            <div t-if="state.suggestions.length"
+                 class="border rounded shadow-sm mt-1 bg-view w-100"
+                 style="max-height: 220px; overflow-y: auto;">
+
+                <t t-foreach="state.suggestions"
+                   t-as="suggestion"
+                   t-key="suggestion">
+
+                    <button type="button"
+                            class="btn btn-light w-100 text-start"
+                            t-on-mousedown.prevent="() => this.addValue(suggestion)">
+
+                        <t t-esc="suggestion"/>
+
+                    </button>
+
+                </t>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>

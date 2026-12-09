@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t t-name="kz_advanced_domain_builder.AdvancedDateEditor"
+       t-inherit="web.TreeEditor.InRange"
+       t-inherit-mode="primary">
+
+        <xpath expr="//t[@t-set='info'][@t-value='props.valueTypeEditorInfo']"
+               position="attributes">
+
+            <attribute name="t-value">periodEditorInfo</attribute>
+
+        </xpath>
+
+        <xpath expr="//div[hasclass('flex-column')]"
+               position="inside">
+
+            <div t-if="isCustomPeriod"
+                 class="d-flex align-items-center gap-2">
+
+                <label>Number of periods</label>
+
+                <input type="number"
+                       class="o_input"
+                       style="width: 90px;"
+                       min="1"
+                       max="365"
+                       step="1"
+                       t-att-value="periodAmount"
+                       t-on-change="updateAmount"/>
+
+            </div>
+
+        </xpath>
+
+    </t>
+
+</templates>

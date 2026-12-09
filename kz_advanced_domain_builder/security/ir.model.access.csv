@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_domain_configuration_system,domain.configuration.system,model_domain_configuration,base.group_system,1,1,1,1
+access_domain_category_system,domain.category.system,model_domain_category,base.group_system,1,1,1,1
+access_domain_configuration_user,domain.configuration.user,model_domain_configuration,group_domain_user,1,1,1,1
+access_domain_category_user,domain.category.user,model_domain_category,group_domain_user,1,0,0,0
+access_domain_category_manager,domain.category.manager,model_domain_category,group_domain_manager,1,1,1,1
+access_domain_revision_user,domain.revision.user,model_domain_revision,kz_advanced_domain_builder.group_domain_user,1,0,0,0
+access_domain_revision_manager,domain.revision.manager,model_domain_revision,kz_advanced_domain_builder.group_domain_manager,1,0,0,0
+access_domain_revision_system,domain.revision.system,model_domain_revision,base.group_system,1,0,0,0
+access_domain_ir_model_user,domain.ir.model.user,base.model_ir_model,group_domain_user,1,0,0,0

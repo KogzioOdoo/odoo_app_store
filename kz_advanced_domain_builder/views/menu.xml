@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_domain_root" name="Domain Builder" web_icon="kz_advanced_domain_builder,static/description/icon.png" groups="base.group_system,kz_advanced_domain_builder.group_domain_user" sequence="5"/>
+    <menuitem id="menu_domain_configuration" name="Domains" parent="menu_domain_root" action="action_domain_configuration" sequence="1"/>
+    <menuitem id="menu_domain_templates" name="Templates" parent="menu_domain_root" action="action_domain_templates" sequence="2"/>
+    <menuitem id="menu_domain_category" name="Categories" parent="menu_domain_root" action="action_domain_category" groups="base.group_system,kz_advanced_domain_builder.group_domain_manager" sequence="3"/>
+</odoo>

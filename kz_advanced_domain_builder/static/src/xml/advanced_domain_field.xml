@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t t-name="kz_advanced_domain_builder.AdvancedDomainField"
+       t-inherit="web.DomainField"
+       t-inherit-mode="primary">
+
+        <xpath expr="//div[@t-att-class]" position="attributes">
+            <attribute name="class">o_advanced_domain_field</attribute>
+        </xpath>
+
+    </t>
+
+</templates>
