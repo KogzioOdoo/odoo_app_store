@@ -4,7 +4,7 @@
 
 {
     'name': 'OneDrive Connector',
-    'version': '19.0.1.1.3',
+    'version': '19.0.1.1.4',
     'category': 'Productivity/Documents',
     'summary': 'Integrate Microsoft OneDrive with Odoo for seamless document synchronization and management',
 
