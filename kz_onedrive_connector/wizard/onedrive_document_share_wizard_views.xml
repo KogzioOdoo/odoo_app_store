@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="view_kz_onedrive_document_share_wizard_form" model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.share.wizard.form</field>
+
+        <field name="model">kz.onedrive.document.share.wizard</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Share OneDrive Item">
+
+                <group>
+
+                    <!-- Single Odoo Document -->
+                    <field
+                        name="document_id"
+                        invisible="not document_id"/>
+
+                    <!-- Multiple Odoo Documents -->
+                    <field
+                        name="document_ids"
+                        widget="many2many_tags"
+                        invisible="not document_ids"/>
+
+                    <!-- Custom OneDrive Directory -->
+                    <field
+                        name="directory_id"
+                        invisible="not directory_id"/>
+
+                    <!-- OneDrive Item -->
+                    <field
+                        name="onedrive_item_id"
+                        invisible="not onedrive_item_id"/>
+
+                    <!-- Recipients -->
+                    <field
+                        name="partner_ids"
+                        widget="many2many_tags"/>
+
+                    <field name="subject"/>
+
+                    <field name="message"/>
+
+                </group>
+
+                <footer>
+
+                    <button
+                        name="action_send_email"
+                        type="object"
+                        string="Send Email"
+                        class="btn-primary"/>
+
+                    <button
+                        string="Cancel"
+                        special="cancel"
+                        class="btn-secondary"/>
+
+                </footer>
+
+            </form>
+
+        </field>
+
+    </record>
+
+</odoo>

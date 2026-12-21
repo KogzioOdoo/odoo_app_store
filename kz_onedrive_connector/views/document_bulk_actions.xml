@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Bulk Share -->
+    <record id="action_kz_onedrive_bulk_document_share" model="ir.actions.server">
+
+        <field name="name">Share</field>
+
+        <field name="model_id" ref="documents.model_documents_document"/>
+
+        <field name="binding_model_id" ref="documents.model_documents_document"/>
+
+        <field name="binding_view_types">list</field>
+
+        <field name="state">code</field>
+
+        <field name="code">
+            action = env['kz.onedrive.document.share.wizard'].with_context(
+            active_ids=records.ids
+            ).create({
+            'document_ids': [(6, 0, records.ids)],
+            }).action_open_wizard()
+        </field>
+
+    </record>
+
+
+    <!-- Bulk Download ZIP -->
+    <record id="action_kz_onedrive_bulk_document_download" model="ir.actions.server">
+
+        <field name="name">Download ZIP</field>
+
+        <field name="model_id" ref="documents.model_documents_document"/>
+
+        <field name="binding_model_id" ref="documents.model_documents_document"/>
+
+        <field name="binding_view_types">list</field>
+
+        <field name="state">code</field>
+
+        <field name="code">
+            action = env['kz.onedrive.bulk.document.download.wizard'].create({
+            'document_ids': [(6, 0, records.ids)],
+            }).action_prepare_zip()
+        </field>
+
+    </record>
+
+    <record id="action_kz_onedrive_bulk_change_directory"
+            model="ir.actions.server">
+
+        <field name="name">Change Directory</field>
+
+        <field name="model_id"
+               ref="documents.model_documents_document"/>
+
+        <field name="binding_model_id"
+               ref="documents.model_documents_document"/>
+
+        <field name="binding_view_types">list</field>
+
+        <field name="state">code</field>
+
+        <field name="code">
+            action = env['kz.onedrive.change.directory.wizard'].create({
+            'document_ids': [(6, 0, records.ids)],
+            }).action_open_wizard()
+        </field>
+
+    </record>
+
+    <record id="action_kz_onedrive_bulk_document_change_tags"
+            model="ir.actions.server">
+
+        <field name="name">Change Tags</field>
+
+        <field name="model_id"
+               ref="documents.model_documents_document"/>
+
+        <field name="binding_model_id"
+               ref="documents.model_documents_document"/>
+
+        <field name="binding_view_types">list</field>
+
+        <field name="state">code</field>
+
+        <field name="code">
+            action = env['kz.onedrive.change.tags.wizard'].with_context(
+            active_ids=records.ids
+            ).create({
+            'document_ids': [(6, 0, records.ids)],
+            }).action_open_wizard()
+        </field>
+
+    </record>
+
+
+</odoo>

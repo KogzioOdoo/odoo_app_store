@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- =========================================================
+         DOCUMENT LIST VIEW
+         ========================================================= -->
+
+    <record
+        id="view_kz_onedrive_document_list"
+        model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.list</field>
+        <field name="model">documents.document</field>
+
+        <field
+            name="inherit_id"
+            ref="documents.documents_view_list"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Add custom fields to the Documents list -->
+            <xpath expr="//field[@name='name']" position="after">
+
+                <!-- Native Odoo Document Tags -->
+                <field
+                    name="tag_ids"
+                    widget="many2many_tags"/>
+
+                <!-- OneDrive Directory Tags -->
+                <field
+                    name="directory_tag_ids"
+                    widget="many2many_tags"/>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+
+    <!-- =========================================================
+         DOCUMENT SEARCH / FILTER / GROUP BY VIEW
+         ========================================================= -->
+
+    <record
+        id="view_kz_onedrive_document_search"
+        model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.search</field>
+        <field name="model">documents.document</field>
+
+        <!-- Verified Odoo 19 search view -->
+        <field
+            name="inherit_id"
+            ref="documents.document_view_search"/>
+
+        <field name="arch" type="xml">
+
+            <!-- =================================================
+                 SEARCH FIELDS + FILTERS
+                 ================================================= -->
+
+            <xpath expr="//search" position="inside">
+
+                <!-- Search by Directory -->
+                <field
+                    name="folder_id"
+                    string="Directory"/>
+
+                <!-- Search by Document Tags -->
+                <field
+                    name="tag_ids"
+                    string="Document Tags"/>
+
+                <!-- Search by Directory Tags -->
+                <field
+                    name="directory_tag_ids"
+                    string="Directory Tags"/>
+
+
+                <!-- Directory Filters -->
+                <separator/>
+
+                <filter
+                    name="kz_has_directory"
+                    string="In Directory"
+                    domain="[('folder_id', '!=', False)]"/>
+
+                <filter
+                    name="kz_no_directory"
+                    string="No Directory"
+                    domain="[('folder_id', '=', False)]"/>
+
+
+                <!-- Tag Filters -->
+                <filter
+                    name="kz_has_document_tags"
+                    string="With Document Tags"
+                    domain="[('tag_ids', '!=', False)]"/>
+
+                <filter
+                    name="kz_has_directory_tags"
+                    string="With Directory Tags"
+                    domain="[('directory_tag_ids', '!=', False)]"/>
+
+            </xpath>
+
+
+            <!-- =================================================
+                 GROUP BY
+                 ================================================= -->
+
+            <xpath expr="//search/group" position="inside">
+
+                <!-- Group by Directory -->
+                <filter
+                    name="kz_group_by_directory"
+                    string="Directory"
+                    context="{'group_by': 'folder_id'}"/>
+
+                <!-- Group by Created Date -->
+                <filter
+                    name="kz_group_by_created_date"
+                    string="Created Date"
+                    context="{'group_by': 'create_date'}"/>
+
+                <!-- Group by Created By -->
+                <filter
+                    name="kz_group_by_created_by"
+                    string="Created By"
+                    context="{'group_by': 'create_uid'}"/>
+
+                <!-- Group by Document Tags -->
+                <filter
+                    name="kz_group_by_document_tags"
+                    string="Document Tags"
+                    context="{'group_by': 'tag_ids'}"/>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

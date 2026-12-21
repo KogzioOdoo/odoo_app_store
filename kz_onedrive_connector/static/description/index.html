@@ -1,0 +1,631 @@
+<section class="oe_container" style="background:#FFFFFF; padding:24px 16px 40px; border-radius:8px; color:#061D2B;">
+
+    <style>
+        /* Screenshot tabs (CSS only - no JavaScript required) */
+        .kz_tabs input.kz_tab_radio { position:absolute; opacity:0; pointer-events:none; }
+        .kz_tab_nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:8px 0 24px; padding-bottom:20px; border-bottom:1px solid #E5E7EB; }
+        .kz_tab_nav label { cursor:pointer; padding:11px 22px; border:1px solid #D1D5DB; border-radius:4px; background:#FFFFFF; color:#061D2B; font-size:14px; font-weight:700; }
+        .kz_tab_nav label:hover { background:#F3F4F6; }
+        .kz_tab_panel { display:none; }
+        #kz_tab_dm:checked ~ .kz_tab_nav label[for="kz_tab_dm"],
+        #kz_tab_sync:checked ~ .kz_tab_nav label[for="kz_tab_sync"] { background:#DDE3EA; border-color:#DDE3EA; }
+        #kz_tab_dm:checked ~ .kz_tab_panels #kz_panel_dm,
+        #kz_tab_sync:checked ~ .kz_tab_panels #kz_panel_sync { display:block; }
+        .kz_shot_block { margin-bottom:34px; }
+        .kz_shot_block h4 { color:#061D2B; font-size:18px; margin:0 0 6px; }
+        .kz_shot_block p { font-size:15px; line-height:1.7; color:#4B5563; margin:0 0 12px; }
+        .kz_shot { border:2px dashed #9CC9DE; border-radius:8px; background:#F4FAFD; min-height:240px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; color:#4099C0; font-size:14px; }
+        .kz_shot_list img { display:block; width:100%; max-width:100%; height:auto; margin:0 0 20px; border:1px solid #E5E7EB; border-radius:8px; box-shadow:0 6px 18px rgba(6,29,43,0.12); }
+        .kz_shot img { display:block; max-width:100%; height:auto; border-radius:8px; box-shadow:0 6px 18px rgba(6,29,43,0.12); }
+    </style>
+
+    <div class="oe_row oe_spaced" style="margin-bottom:20px; text-align:center;">
+        <img src="logo_light.jpeg" alt="Kogzio Solutions"
+             style="display:block; width:auto; max-width:220px; height:auto; margin:0 auto;"/>
+    </div>
+
+    <div class="oe_row oe_spaced" style="margin-bottom:24px; text-align:center;">
+        <div class="oe_span12" style="padding:0;">
+            <img src="banner2.png" alt="OneDrive Connector - Kogzio Solutions"
+                 style="display:block; width:100%; max-width:1200px; height:auto; margin:0 auto; border-radius:8px; box-shadow:0 8px 24px rgba(6,29,43,0.12);"/>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">OneDrive Connector</h2>
+        <h3 class="oe_slogan" style="margin-top:0; color:#4099C0; text-align:center; width:100%; display:block; margin-left:auto; margin-right:auto;">
+            Seamless document synchronization between Odoo and Microsoft OneDrive
+        </h3>
+        <div class="oe_span12" style="text-align:center; margin-top:16px;">
+            <p style="font-size:16px; color:#4B5563; max-width:850px; margin:0 auto; line-height:1.6;">
+                Connect Odoo with Microsoft OneDrive to synchronize, manage, organize,
+                preview, share, and access documents from one place. Includes bi-directional
+                synchronization with an approval workflow, directory management, OneDrive
+                access from record chatter, bulk actions, advanced search and filters,
+                portal access, and direct OneDrive document creation from Odoo.
+                Built by <strong style="color:#061D2B;">Kogzio Solutions</strong>
+                for Odoo Community and Enterprise.
+            </p>
+            <p style="font-size:14px; color:#4B5563; margin-top:12px;">
+                <a href="mailto:info@kogzio.com" style="color:#4099C0; text-decoration:none;">info@kogzio.com</a>
+                &nbsp;|&nbsp;
+                <a href="https://www.kogzio.com/" target="_blank" rel="noopener"
+                   style="color:#4099C0; text-decoration:none;">www.kogzio.com</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Overview</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                <strong style="color:#061D2B;">OneDrive Connector</strong> brings Microsoft
+                OneDrive document management into Odoo. Users can connect securely with
+                Microsoft OAuth authentication and work with OneDrive files and directories
+                from the Odoo interface.
+            </p>
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Documents can be synchronized in both directions, uploaded, previewed,
+                downloaded, shared, tagged, searched, filtered, grouped, and managed through
+                bulk actions. Scheduled synchronization is controlled by an approval workflow,
+                so responsible users decide which new OneDrive items are created in Odoo
+                Documents. Odoo documents can also be created directly in OneDrive, and files
+                can be managed from the OneDrive panel inside the chatter of Odoo records.
+                Deletion works in both directions: archiving a synchronized document in Odoo
+                removes the linked OneDrive item, and when an item is deleted in OneDrive, the
+                Deletion Wizard lets the user decide whether the linked Odoo document is deleted
+                or kept.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Key Features</h2>
+        <div class="oe_span12">
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563; max-width:900px; margin:0 auto;">
+                <li><strong style="color:#061D2B;">Microsoft OneDrive Authentication</strong> — Connect Odoo with OneDrive using secure OAuth authentication.</li>
+                <li><strong style="color:#061D2B;">Bi-Directional Deletion with Deletion Wizard</strong> — Archiving a synchronized document in Odoo also deletes the linked OneDrive item, and when an item is deleted in OneDrive, the Deletion Wizard lets you delete the linked Odoo document or keep it in Odoo.</li>
+                <li><strong style="color:#061D2B;">Manage OneDrive from Odoo</strong> — View your OneDrive files and folders inside Odoo, create new folders and upload files to OneDrive directly, and refresh to keep Odoo in step with OneDrive, without opening OneDrive.</li>
+                <li><strong style="color:#061D2B;">Scheduled Sync with Approval Workflow</strong> — Scheduled detection of new OneDrive folders and files creates approval requests that responsible users approve or reject before anything is created in Odoo Documents.</li>
+                <li><strong style="color:#061D2B;">Create Directories from Scheduled Approvals</strong> — Scheduled detection also creates approval requests for new OneDrive folders, so an approved directory is created in Odoo Documents.</li>
+                <li><strong style="color:#061D2B;">Approval Reminders</strong> — Pending approvals create To-Do activities for the responsible users, and every request keeps its status and history.</li>
+                <li><strong style="color:#061D2B;">Bi-Directional Document Synchronization</strong> — Synchronize files and folders between Odoo and Microsoft OneDrive in both directions.</li>
+                <li><strong style="color:#061D2B;">Real-Time Synchronization Status</strong> — Track Pending, Syncing, Synced, and Failed states with last synchronization time and error details.</li>
+                <li><strong style="color:#061D2B;">Directory Creation &amp; OneDrive Mapping</strong> — Create directories and sub-directories and map them to OneDrive folders.</li>
+                <li><strong style="color:#061D2B;">Create OneDrive Documents from Odoo</strong> — Create new documents in Odoo and upload them directly to the mapped OneDrive location.</li>
+                <li><strong style="color:#061D2B;">OneDrive in Record Chatter</strong> — Upload files, create folders, download, and remove OneDrive documents from the chatter of any Odoo record.</li>
+                <li><strong style="color:#061D2B;">Automatic Record Attachment Upload</strong> — Attachments added to Odoo records are uploaded to a OneDrive folder named after the record.</li>
+                <li><strong style="color:#061D2B;">Company &amp; Personal Document Scope</strong> — Classify folders and documents as Company or Personal, with owner-based access and a OneDrive Responsible group.</li>
+                <li><strong style="color:#061D2B;">Upload, Preview &amp; Download</strong> — Preview images, PDF, audio, video, CSV, and text files, and Word, Excel, and PowerPoint files through the Microsoft preview.</li>
+                <li><strong style="color:#061D2B;">Document &amp; Directory Tags</strong> — Add and manage tags for documents and directories to classify files efficiently.</li>
+                <li><strong style="color:#061D2B;">Advanced Search, Filters &amp; Grouping</strong> — Search globally, filter by directory, tags, personal documents, and sync status, and group by directory, created date, created by, or tags.</li>
+                <li><strong style="color:#061D2B;">Quick Access to Tags &amp; Directories</strong> — Open document tags, directory tags, and document directories directly from the Documents menu.</li>
+                <li><strong style="color:#061D2B;">Document &amp; Directory Sharing</strong> — Share documents or directories with selected users and send share notifications by email.</li>
+                <li><strong style="color:#061D2B;">Related Files &amp; Sub-Directory Access</strong> — Navigate to related documents stored in sub-directories or linked directories.</li>
+                <li><strong style="color:#061D2B;">Bulk Actions &amp; Multi-Select</strong> — Change directories, change tags, and download multiple documents in one action.</li>
+                <li><strong style="color:#061D2B;">Customizable Email Templates</strong> — Use editable email templates for document sharing notifications.</li>
+                <li><strong style="color:#061D2B;">Portal Document Access &amp; Preview</strong> — Portal users can open Company documents and their own Personal documents from the portal, and preview supported files without downloading them.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Microsoft OneDrive Authentication</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Connect Odoo with Microsoft OneDrive through OAuth authentication. The
+                connector handles authorization, access tokens, refresh tokens, and authenticated
+                Microsoft Graph API requests for OneDrive operations.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Bi-Directional Deletion with Deletion Wizard</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Deletions are handled in both directions, so Odoo and OneDrive stay consistent,
+                and the user stays in control with the Deletion Wizard.
+            </p>
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563;">
+                <li><strong style="color:#061D2B;">Odoo to OneDrive</strong> — archiving a synchronized document in Odoo Documents also deletes the linked OneDrive item. Removing an item from the OneDrive panel in a record's chatter deletes it from OneDrive.</li>
+                <li><strong style="color:#061D2B;">OneDrive to Odoo</strong> — when an item has been deleted in OneDrive, the connector detects it during refresh and opens the <strong style="color:#061D2B;">OneDrive Item Deleted</strong> Deletion Wizard for authorized users. The wizard shows the OneDrive path and lets the user choose what happens in Odoo.</li>
+                <li><strong style="color:#061D2B;">Delete from Odoo</strong> — removes the linked Odoo document and attachment.</li>
+                <li><strong style="color:#061D2B;">Keep in Odoo</strong> — keeps the Odoo document and removes the item from the OneDrive sync view.</li>
+                <li>Several pending deletions are handled one after another in a single sequence.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Manage OneDrive from Odoo</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                The OneDrive app reflects your OneDrive inside Odoo. Users see their OneDrive
+                files and folders in kanban and list views and can manage them without opening
+                OneDrive. Open folders, preview and download files, share items, or jump to
+                OneDrive with the Open in OneDrive action when needed.
+            </p>
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563;">
+                <li><strong style="color:#061D2B;">Create in OneDrive</strong> — create a folder or upload a file from Odoo, choose the parent folder, and the item is created directly in OneDrive.</li>
+                <li><strong style="color:#061D2B;">Refresh</strong> — fetch the current state of OneDrive into Odoo according to your permissions, so new and changed items appear in Odoo.</li>
+                <li><strong style="color:#061D2B;">Deletion detection</strong> — Refresh also detects items deleted in OneDrive and opens the deletion wizard.</li>
+                <li>Refresh works on demand, while the scheduled approval jobs run in the background.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Scheduled Sync with Approval Workflow</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Administrators can enable scheduled processing of OneDrive files and directories
+                from Settings (<em>OneDrive to Odoo</em>). Background jobs run every five minutes,
+                detect new folders and files in OneDrive, and create an approval request for each one.
+                Nothing is created in Odoo Documents until a responsible user approves it.
+            </p>
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563;">
+                <li>Requests cover both folders and documents, so directories are created in Odoo Documents only after approval.</li>
+                <li>Approve or reject each request from the Scheduled Approvals menu.</li>
+                <li>Requests move through Pending Approval, Processing, Approved, Rejected, Completed, and Failed states.</li>
+                <li>Personal items go to their owner, and company items go to the OneDrive responsible user.</li>
+                <li>Pending requests create To-Do activities so approvals are not missed.</li>
+                <li>Failed requests keep the error details for troubleshooting.</li>
+                <li>Only system administrators can change the scheduling settings.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Bi-Directional Document Sync</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Synchronize files and folders between Odoo Documents and Microsoft OneDrive.
+                Files created or updated in OneDrive can be reflected in Odoo, while documents
+                created or updated from Odoo can be synchronized to their mapped OneDrive location.
+            </p>
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Synchronization records retain the related OneDrive item information so that
+                subsequent updates can be associated with the correct file.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Create OneDrive Documents from Odoo</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Create new documents in Odoo and upload them directly to the mapped OneDrive
+                directory. The connector detects the mapped destination, reads the Odoo
+                attachment content, uploads the file to OneDrive, and stores the corresponding
+                OneDrive item reference for future synchronization.
+            </p>
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                This provides an additional Odoo-to-OneDrive document creation workflow on top
+                of the standard bi-directional synchronization functionality.
+            </p>
+        </div>
+    </div>
+
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">OneDrive in Record Chatter</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                A OneDrive panel is added to the chatter of Odoo records. Users can upload files,
+                create folders, download items, and remove items without leaving the record.
+                Each record gets its own OneDrive folder named after the record, and attachments
+                added to the record are uploaded to that folder automatically.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Company &amp; Personal Document Scope</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Folders and documents are classified as <strong style="color:#061D2B;">Company</strong>
+                or <strong style="color:#061D2B;">Personal</strong>. Personal items always have an
+                owner, and members of the <strong style="color:#061D2B;">OneDrive Responsible</strong>
+                group classify root folders without gaining access to other users' personal
+                documents.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Document Management</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Manage files and directories directly from Odoo with upload, preview, download,
+                directory creation, tags, sharing, related-file navigation, and synchronization
+                status controls.
+            </p>
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563;">
+                <li>Create directories and sub-directories.</li>
+                <li>Upload and download documents.</li>
+                <li>Preview images, PDF, audio, video, CSV, text, and Office files.</li>
+                <li>Manage document and directory tags.</li>
+                <li>Share documents and directories with selected users.</li>
+                <li>View related files from sub-directories.</li>
+                <li>Track synchronization status and errors.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Search, Filters &amp; Grouping</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Find documents quickly using the search interface. Filter by directory,
+                document tags, directory tags, personal documents, and synchronization status,
+                and group documents by directory, created date, created by, or document tags.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Bulk Actions</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Select multiple documents and perform actions in bulk instead of processing
+                each document individually. Bulk management includes changing directories,
+                changing tags, sharing, and downloading multiple documents as a ZIP.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Portal Document Access</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px; line-height:1.7; color:#4B5563;">
+                Portal users can browse the Company folders and their own Personal folders,
+                preview supported documents directly, and download files without needing a
+                backend login. Access follows the Company or Personal scope of each folder.
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         SCREENSHOTS (two menus)
+         Replace each placeholder box with your screenshot, e.g.
+         <img src="screenshots/directory_kanban.png" alt="Directory kanban view"/>
+         ===================================================== -->
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Screenshots</h2>
+        <div class="oe_span12">
+            <div class="kz_tabs">
+
+                <input class="kz_tab_radio" type="radio" name="kz_tabs" id="kz_tab_dm" checked="checked"/>
+                <input class="kz_tab_radio" type="radio" name="kz_tabs" id="kz_tab_sync"/>
+
+                <div class="kz_tab_nav">
+                    <label for="kz_tab_dm">Document Management</label>
+                    <label for="kz_tab_sync">One Drive Sync</label>
+                </div>
+
+                <div class="kz_tab_panels">
+
+                    <!-- ============ TAB 1 : DOCUMENT MANAGEMENT ============ -->
+                    <div class="kz_tab_panel" id="kz_panel_dm">
+
+                        <div class="kz_shot_block">
+                            <h4>All Documents</h4>
+                            <p>Open Documents and go to All Documents. View documents in kanban or list view.</p>
+                            <div class="kz_shot_list">
+                                <img src="01_annotated.png" alt="Documents kanban view: View, Download, Share and list view switch"/>
+                                <img src="02_annotated.png" alt="Documents list view with checkboxes and view switcher"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Directories, Sub-Directories &amp; Upload</h4>
+                            <p>Create directories and sub-directories, then upload and manage files from the kanban, list, and form views of a directory.</p>
+                            <div class="kz_shot_list">
+                                <img src="03_annotated.png" alt="Document Directories kanban view"/>
+                                <img src="04_annotated.png" alt="Document Directories list view"/>
+                                <img src="05_annotated.png" alt="Create a new directory"/>
+                                <img src="06_annotated.png" alt="Created directory with Upload File and Share"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Upload, Preview &amp; Download</h4>
+                            <p>Upload files into a directory, preview supported files instantly, and download them when needed.</p>
+                            <div class="kz_shot_list">
+                                <img src="07_annotated.png" alt="Upload File wizard"/>
+                                <img src="08_annotated.png" alt="File card actions in a directory"/>
+                                <img src="09_annotated.png" alt="Create in OneDrive"/>
+                                <img src="10_annotated.png" alt="File preview"/>
+                                <img src="11_annotated.png" alt="Browser download panel"/>
+                                <img src="13_annotated.png" alt="Downloaded CSV opened in Excel"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Document Tags &amp; Directory Tags</h4>
+                            <p>Add, edit, and manage tags for documents and directories from the Documents configuration menu.</p>
+                            <div class="kz_shot_list">
+                            <img src="01_Directory_Tags_Menu_and_New.png" alt="Step 1 - Open Directory Tags and click New"/>
+                            <img src="02_Create_Directory_Tag.png" alt="Step 2 - Create a directory tag"/>
+                            <img src="03_Document_Tags_Menu_and_New.png" alt="Step 3 - Open Document Tags and click New"/>
+                            <img src="04_Create_Document_Tag.png" alt="Step 4 - Create a document tag"/>
+                            <img src="05_Directory_Form_Tags_Field.png" alt="Step 5 - Add tags in the Tags field of a directory"/>
+                            <img src="06_Apply_Tags_from_Info_and_Tags.png" alt="Step 6 - Apply document tags from Info &amp; Tags"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Share, Related Files &amp; Bulk Actions</h4>
+                            <p>Share documents or directories with selected users. Open a directory and use the Files smart button to see its files, and Related Files to see the files linked to the directory and its sub-directories. Use bulk actions to change directory, change tags, or download several documents.</p>
+                            <div class="kz_shot_list">
+                                <img src="12_annotated.png" alt="Share OneDrive item wizard"/>
+                                <img src="14_annotated.png" alt="Directory kanban view"/>
+                                <img src="15_annotated.png" alt="Files and Related Files smart buttons highlighted in a directory"/>
+                                <img src="16_annotated.png" alt="Files view opened from the Files smart button"/>
+                                <img src="17_annotated.png" alt="Related Files view opened from the Related Files smart button"/>
+                                <img src="18_annotated.png" alt="Bulk actions menu"/>
+                                <img src="19_annotated.png" alt="Share Documents wizard"/>
+                                <img src="20_annotated.png" alt="Download ZIP"/>
+                                <img src="21_change_directory_result.png" alt="Change Directory result"/>
+                                <img src="22_bulk_change_tags.png" alt="Change Tags wizard"/>
+                                <img src="23_bulk_change_tags_result.png" alt="Change Tags result"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Portal Document Access</h4>
+                            <p>Company documents and the user's own Personal documents are available in the portal, where portal users can preview and download them.</p>
+                            <div class="kz_shot_list">
+                                <img src="01_Open_OneDrive_Documents.png" alt="Step 1 - Open OneDrive Documents"/>
+                                <img src="02_Company_Filter_and_Folder_Expand_Collapse.png" alt="Step 2 - View Company Documents"/>
+                                <img src="04_Personal_Documents_Filter.png" alt="Step 4 - View Personal Documents"/>
+                                <img src="05_Expand_Collapse_Personal_Folders.png" alt="Step 5 - Expand or Collapse Personal Folders"/>
+                                <img src="06_Search_Result_and_Document.png" alt="Step 6 - Search for a Document and Open the Result"/>
+                                <img src="07_View_and_Download_Buttons%20(1).png" alt="Step 7 - View or Download a Document"/>
+                                <img src="08_Document_Preview_Back_and_Download.png" alt="Step 8 - Preview, Download or Return"/>
+                                <img src="09_Download_Completed.png" alt="Step 9 - Confirm Download"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Filters, Search &amp; Group By</h4>
+                            <p>Use the search bar, filters, and group by options to find documents by directory, tags, created date, or created by.</p>
+                            <div class="kz_shot_list">
+                            <img src="07_Document_Search_Filters_and_Group_By.png" alt="Document search, filters and group by"/>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ============ TAB 2 : ONE DRIVE SYNC ============ -->
+                    <div class="kz_tab_panel" id="kz_panel_sync">
+
+                        <div class="kz_shot_block">
+                            <h4>OneDrive Configuration &amp; Authentication</h4>
+                            <p>Follow these steps in order: create the configuration in Odoo, register the application in Microsoft Azure, copy the credentials, and connect Odoo to OneDrive with Microsoft OAuth.</p>
+                            <div class="kz_shot_list">
+                            <img src="01_Odoo_Create_Configuration_Get_Redirect_URI.png" alt="Step 1 - Open a new OneDrive Configuration in Odoo"/>
+                            <img src="02_Azure_Register_Application.png" alt="Step 2 - Register the application in Microsoft Azure"/>
+                            <img src="03_Azure_Copy_Client_ID_and_Tenant_ID.png" alt="Step 3 - Copy the Application (Client) ID and Directory (Tenant) ID"/>
+                            <img src="04_Azure_Create_Client_Secret.png" alt="Step 4 - Create and copy the Client Secret"/>
+                            <img src="05_Azure_Configure_API_Scopes.png" alt="Step 5 - Configure the required API scopes"/>
+                            <img src="06_Odoo_Enter_Credentials_and_Connect.png" alt="Step 6 - Return to Odoo, enter the Microsoft credentials and connect"/>
+                            <img src="07_Microsoft_Sign_In.png" alt="Step 7 - Sign in to your Microsoft account"/>
+                            <img src="08_Microsoft_Grant_Permissions.png" alt="Step 8 - Review and grant Microsoft permissions"/>
+                            <img src="09_Odoo_Confirm_Connected_Status.png" alt="Step 9 - Confirm that OneDrive is connected in Odoo"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>OneDrive Items &amp; Sync Status</h4>
+                            <p>After the configuration shows Connected, open OneDrive Items and click Refresh. All your OneDrive folders and files are loaded into Odoo, so you can see your OneDrive without opening it. Every item shows its Sync Status (Pending, Syncing, Synced or Failed), and you can switch between kanban and list view.</p>
+                            <div class="kz_shot_list">
+                            <img src="01_OneDrive_Items_Kanban_View_Refresh.png" alt="OneDrive Items kanban view and Refresh"/>
+                            <img src="02_OneDrive_Items_List_View_Sync_Status.png" alt="OneDrive Items list view and sync status"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Users - OneDrive Responsible</h4>
+                            <p>The document scope and the approvals in the steps below depend on the user's OneDrive role. To make a user the OneDrive responsible user, open Settings, go to Users and select the user. In the Access Rights tab, go to the OneDrive section and choose <strong>OneDrive Responsible</strong> in the OneDrive field. Select <strong>No</strong> for an ordinary user. Administrators and OneDrive Responsible users can choose Company or Personal as the document scope, and ordinary users can use only the Personal scope.</p>
+                            <div class="kz_shot_list">
+                            <img src="User_01_OneDrive_Responsible_Access_Right.png" alt="Users - OneDrive section and OneDrive Responsible option in Access Rights"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Create in OneDrive</h4>
+                            <p>Create folders and files in OneDrive directly from Odoo. Click New, fill in the form and click Create in OneDrive. Administrators and the OneDrive responsible user can choose Company or Personal as the document scope. Ordinary users can use only the Personal scope. Folder and File are available as the type. After creation the item becomes Synced and the Open in OneDrive and Share buttons appear.</p>
+                            <div class="kz_shot_list">
+                            <img src="03_Create_In_OneDrive_New_Button.png" alt="Create in OneDrive - click New"/>
+                            <img src="04_Create_In_OneDrive_Form.png" alt="Create in OneDrive - fill in the form"/>
+                            <img src="05_Create_In_OneDrive_Synced_Item.png" alt="Create in OneDrive - item synced"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>View, Download, Open in OneDrive &amp; Share</h4>
+                            <p>File cards have View, Download, Open in OneDrive and Share buttons. View opens a preview in Odoo, Download saves the file, Share opens the share wizard, and Open in OneDrive opens the file in Microsoft OneDrive. For folders, the Open button shows the files and sub-folders inside the folder.</p>
+                            <div class="kz_shot_list">
+                            <img src="06_OneDrive_Items_File_and_Folder_Buttons.png" alt="File and folder buttons"/>
+                            <img src="07_OneDrive_File_Preview.png" alt="File preview"/>
+                            <img src="08_OneDrive_File_Download.png" alt="File download"/>
+                            <img src="09_OneDrive_Share_Wizard.png" alt="Share wizard"/>
+                            <img src="10_Open_In_OneDrive_Preview.png" alt="Open in OneDrive"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>OneDrive Items - Search, Filters &amp; Group By</h4>
+                            <p>Search OneDrive items, filter by Personal Documents, Company Documents, Synced, Pending or Failed, and group the items by Sync Status or Type.</p>
+                            <div class="kz_shot_list">
+                            <img src="11_OneDrive_Items_Search_Filters_Group_By.png" alt="OneDrive Items search, filters and group by"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>OneDrive Mappings</h4>
+                            <p>Map Odoo document directories to OneDrive folders for synchronization.</p>
+                            <div class="kz_shot_list">
+                            <img src="01_Create_Documents_Folder_or_File.png" alt="Step 1 - Create a folder or document in Odoo Documents"/>
+                            <img src="02_Create_OneDrive_Mapping.png" alt="Step 2 - Create the OneDrive mapping"/>
+                            <img src="03_Sync_Documents_to_OneDrive.png" alt="Step 3 - Confirm creation and sync documents"/>
+                            <img src="04_Verify_Folder_in_Microsoft_OneDrive.png" alt="Step 4 - Verify the folder in Microsoft OneDrive"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Scheduled Sync Settings</h4>
+                            <p>Open Settings, select OneDrive and enable OneDrive to Odoo to turn on scheduled processing of OneDrive files and directories. Items are created in Odoo Documents only after user approval.</p>
+                            <div class="kz_shot_list">
+                            <img src="12_Scheduled_Sync_Enable_Setting.png" alt="Enable OneDrive to Odoo in Settings"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Scheduled Approvals</h4>
+                            <p>Create a folder in OneDrive, for example Government Files. The next scheduled action creates an approval request for it and a notification appears in the Activity menu (marked in red); open it to see the approval form. Items created in OneDrive have the Company scope by default, so the request goes to the OneDrive responsible user and the administrator. When they confirm the request, its status becomes Completed and the folder is created in Odoo Documents.</p>
+                            <div class="kz_shot_list">
+                            <img src="13_Scheduled_Sync_Create_Folder_In_OneDrive.png" alt="Create the folder in OneDrive"/>
+                            <img src="13a_Scheduled_Sync_Approval_Notification.png" alt="Notification in the Activity menu (marked in red)"/>
+                            <img src="14_Scheduled_Approval_Request_Pending.png" alt="Scheduled approval request"/>
+                            <img src="15_Scheduled_Approval_Completed.png" alt="Request completed"/>
+                            <img src="16_Scheduled_Sync_Folder_In_Odoo_Documents.png" alt="Folder created in Odoo Documents"/>
+                            </div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>Bi-Directional Deletion - Deletion Wizard</h4>
+                            <p>When an item is deleted in OneDrive, the Deletion Wizard lets you delete the linked Odoo document or keep it in Odoo. Archiving a synchronized document in Odoo also deletes the linked OneDrive item.</p>
+<p><strong style="color:#061D2B;">A. OneDrive to Odoo (deleted in OneDrive, confirmed in the Deletion Wizard)</strong></p>
+<div class="kz_shot_list">
+                            <p><strong style="color:#061D2B;">Step 1:</strong> The <strong>Business</strong> folder exists in Odoo OneDrive. Open the OneDrive app, go to OneDrive Items and find the Business card (marked in red).</p>
+                            <img src="Deletion_01_Business_in_Odoo_OneDrive (1).png" alt="Step 1 - Business folder in Odoo OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 2:</strong> The same <strong>Business</strong> folder exists in Microsoft OneDrive (marked in red).</p>
+                            <img src="Deletion_02_Business_in_Microsoft_OneDrive (1).png" alt="Step 2 - Business folder in Microsoft OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 3:</strong> The same <strong>Business</strong> folder exists in Odoo Documents (marked in red). Odoo Documents shows 410 records.</p>
+                            <img src="Deletion_03_Business_in_Odoo_Documents (1).png" alt="Step 3 - Business folder in Odoo Documents"/>
+                            <p><strong style="color:#061D2B;">Step 4:</strong> In Microsoft OneDrive, select the <strong>Business</strong> folder and click <strong>Delete</strong>, then confirm with <strong>Delete</strong> in the dialog.</p>
+                            <img src="Deletion_04_Delete_Business_in_Microsoft_OneDrive (1).png" alt="Step 4 - Delete the Business folder in Microsoft OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 5:</strong> Go back to Odoo, open <strong>OneDrive Items</strong> and click <strong>Refresh</strong>. The <strong>OneDrive Item Deleted</strong> wizard opens and shows the deleted OneDrive path. Click <strong>Delete from Odoo</strong> to also delete the folder from Odoo Documents, or <strong>Keep in Odoo</strong> to keep it.</p>
+                            <img src="Deletion_05_Deletion_Wizard_Delete_From_Odoo (1).png" alt="Step 5 - Deletion wizard, click Delete from Odoo"/>
+                            <p><strong style="color:#061D2B;">Step 6:</strong> <strong>Result in Odoo Documents:</strong> the Business folder is removed and the record count changes from 410 to 409.</p>
+                            <img src="Deletion_06_Odoo_Documents_After_Business_Deleted.png" alt="Step 6 - Business folder removed from Odoo Documents"/>
+                            <p><strong style="color:#061D2B;">Step 7:</strong> <strong>Result in Odoo OneDrive:</strong> the Business card is removed and the item count changes from 101 to 100.</p>
+                            <img src="Deletion_07_Odoo_OneDrive_After_Business_Deleted.png" alt="Step 7 - Business folder removed from Odoo OneDrive"/>
+</div>
+<p><strong style="color:#061D2B;">B. Odoo to OneDrive (deleted in Odoo Documents, removed immediately everywhere)</strong></p>
+<div class="kz_shot_list">
+                            <p><strong style="color:#061D2B;">Step 1:</strong> The <strong>Government Files</strong> folder exists in Odoo Documents (marked in red).</p>
+                            <img src="Deletion_08_Government_Files_in_Odoo_Documents.png" alt="Step 1 - Government Files in Odoo Documents"/>
+                            <p><strong style="color:#061D2B;">Step 2:</strong> It also exists in Odoo OneDrive (marked in red).</p>
+                            <img src="Deletion_09_Government_Files_in_Odoo_OneDrive.png" alt="Step 2 - Government Files in Odoo OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 3:</strong> And it exists in Microsoft OneDrive (marked in red).</p>
+                            <img src="Deletion_10_Government_Files_in_Microsoft_OneDrive.png" alt="Step 3 - Government Files in Microsoft OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 4:</strong> In Odoo Documents, open the <strong>Government Files</strong> folder, click the gear icon next to its name and click <strong>Move to trash</strong>. No wizard is needed: the linked OneDrive item is deleted immediately.</p>
+                            <img src="Deletion_11_Move_Government_Files_to_Trash.png" alt="Step 4 - Move Government Files to trash"/>
+                            <p><strong style="color:#061D2B;">Step 5:</strong> <strong>Result in Odoo OneDrive:</strong> the Government Files card is removed and the item count changes from 100 to 99.</p>
+                            <img src="Deletion_12_Government_Files_Removed_From_Odoo_OneDrive.png" alt="Step 5 - Government Files removed from Odoo OneDrive"/>
+                            <p><strong style="color:#061D2B;">Step 6:</strong> <strong>Result in Microsoft OneDrive:</strong> the Government Files folder is removed from the list.</p>
+                            <img src="Deletion_13_Government_Files_Removed_From_Microsoft_OneDrive.png" alt="Step 6 - Government Files removed from Microsoft OneDrive"/>
+</div>
+                        </div>
+
+                        <div class="kz_shot_block">
+                            <h4>OneDrive in Record Chatter</h4>
+                            <p>Use the OneDrive panel in a Sales Order chatter to create folders and upload files. The created items appear in Microsoft OneDrive and in the custom Odoo OneDrive view. Removing an item from the Sales Order chatter deletes it from Microsoft OneDrive. Refresh the custom Odoo OneDrive view to detect the deletion and open the confirmation wizard. Choose whether to delete the linked item from Odoo Documents or keep it in Odoo.</p>
+                            <div class="kz_shot_list">
+                            <img src="01_Sales_Order_Chatter.png" alt="Step 1 - Sales Order chatter with OneDrive file and folder actions"/>
+                            <img src="02_Microsoft_OneDrive.png" alt="Step 2 - Files and folders created in Microsoft OneDrive"/>
+                            <img src="03_Custom_Odoo_OneDrive.png" alt="Step 3 - The same files and folders shown in the custom Odoo OneDrive view"/>
+                            <img src="04_Refresh_and_Deletion_Wizard.png" alt="Step 4 - Refresh OneDrive items and review the deletion confirmation wizard"/>
+                            <img src="06_Odoo_Documents_After_Delete.png" alt="Step 5 - Final Odoo Documents view after the deletion choice"/>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">How It Works</h2>
+        <div class="oe_span12">
+            <ol style="font-size:15px; line-height:1.9; color:#4B5563; max-width:850px; margin:0 auto;">
+                <li>Configure an Odoo OneDrive connection and authenticate through Microsoft OAuth.</li>
+                <li>Create or select Odoo document directories and map them to OneDrive folders.</li>
+                <li>Refresh the OneDrive Items to see your OneDrive in Odoo, and create folders or upload files to OneDrive from Odoo.</li>
+                <li>Synchronize OneDrive files and folders with Odoo Documents.</li>
+                <li>Enable scheduled synchronization so new items create approval requests.</li>
+                <li>Approve or reject each request to create the item in Odoo Documents.</li>
+                <li>Create documents in Odoo and upload them to their mapped OneDrive locations.</li>
+                <li>Manage files from record chatter, and use search, filters, tags, bulk actions, sharing, and preview tools.</li>
+                <li>Give portal users access to Company documents and their own Personal documents.</li>
+                <li>Deletion works in both directions: archiving a synchronized document in Odoo removes the OneDrive item, and when an item is deleted in OneDrive, the Deletion Wizard asks whether to delete or keep the Odoo document.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Technical Highlights</h2>
+        <div class="oe_span12">
+            <ul style="font-size:15px; line-height:1.9; color:#4B5563;">
+                <li>Built for Odoo 19.</li>
+                <li>Uses Microsoft OAuth authentication and Microsoft Graph API integration.</li>
+                <li>Supports bi-directional file and folder synchronization.</li>
+                <li>Scheduled jobs create approval requests every five minutes for new OneDrive items.</li>
+                <li>Maintains OneDrive item references for synchronized Odoo documents.</li>
+                <li>Supports synchronization status and error tracking.</li>
+                <li>Includes Odoo Documents integration with mapped OneDrive directories.</li>
+                <li>Includes a OneDrive chatter component for Odoo records.</li>
+                <li>Includes backend document preview and download workflows.</li>
+                <li>Includes portal document access and preview functionality.</li>
+                <li>Includes bulk directory and tag management workflows.</li>
+                <li>Includes bi-directional deletion with a Deletion Wizard for items deleted in OneDrive.</li>
+                <li>Includes Company and Personal document scope with a OneDrive Responsible security group.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Compatibility</h2>
+        <div class="oe_span12" style="text-align:center;">
+            <p style="font-size:15px; color:#4B5563;">
+                <strong style="color:#061D2B;">Odoo 19.0</strong>
+                — Community Edition &amp; Enterprise Edition
+                <br/>
+                Depends on:
+                <code style="color:#4099C0;">base</code>,
+                <code style="color:#4099C0;">web</code>,
+                <code style="color:#4099C0;">mail</code>,
+                <code style="color:#4099C0;">documents</code>,
+                <code style="color:#4099C0;">portal</code>
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#061D2B;">Support</h2>
+        <div class="oe_span12" style="text-align:center;">
+            <img src="logo_light.jpeg" alt="Kogzio Solutions"
+                 style="display:block; max-width:180px; width:auto; height:auto; margin:0 auto 12px;"/>
+            <p style="font-size:15px; color:#4B5563;">
+                Developed by <strong style="color:#061D2B;">Kogzio Solutions</strong>
+                <br/>
+                License: <strong style="color:#061D2B;">LGPL-3</strong>
+            </p>
+            <p style="font-size:15px; color:#4B5563; margin-top:12px;">
+                <strong style="color:#061D2B;">Email:</strong>
+                <a href="mailto:info@kogzio.com" style="color:#4099C0; text-decoration:none;">info@kogzio.com</a>
+                <br/>
+                <strong style="color:#061D2B;">Website:</strong>
+                <a href="https://www.kogzio.com/" target="_blank" rel="noopener"
+                   style="color:#4099C0; text-decoration:none;">https://www.kogzio.com/</a>
+            </p>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <template
+            id="portal_my_home_onedrive"
+            inherit_id="portal.portal_my_home"
+            name="OneDrive Documents Portal Home"
+    >
+
+       <xpath expr="//div[@id='portal_alert_category']" position="inside">
+
+            <a
+                    href="/my/onedrive"
+                    class="o_portal_docs_entry d-flex flex-column justify-content-center align-items-center text-center text-decoration-none"
+            >
+
+                <div class="o_portal_docs_entry_icon mb-2">
+                    <i class="fa fa-cloud fa-3x text-primary"/>
+                </div>
+
+                <div class="o_portal_docs_entry_title">
+                    <strong>OneDrive Documents</strong>
+                </div>
+
+                <div class="o_portal_docs_entry_description text-muted">
+                    Access your OneDrive documents
+                </div>
+
+            </a>
+
+        </xpath>
+
+    </template>
+
+</odoo>

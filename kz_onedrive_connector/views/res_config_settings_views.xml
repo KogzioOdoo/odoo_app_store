@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_onedrive"
+            model="ir.ui.view">
+
+        <field name="name">res.config.settings.view.form.onedrive</field>
+
+        <field name="model">res.config.settings</field>
+
+        <field name="inherit_id"
+               ref="base.res_config_settings_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//form" position="inside">
+
+                <app string="OneDrive"
+                     name="kz_onedrive_connector"
+                     groups="base.group_system">
+
+                    <block title="Scheduled Directory and Document Creation"
+                           name="onedrive_scheduled_creation">
+
+                        <setting id="scheduled_onedrive_to_odoo"
+                                 string="OneDrive to Odoo"
+                                 help="Enable scheduled processing of OneDrive files and directories for creation in Odoo Documents after user approval.">
+
+                            <field name="scheduled_onedrive_to_odoo"/>
+
+                        </setting>
+
+                    </block>
+
+                </app>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

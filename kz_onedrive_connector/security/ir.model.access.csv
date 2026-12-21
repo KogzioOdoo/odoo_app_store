@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kz_onedrive_config_system,kz.onedrive.config system,model_kz_onedrive_config,base.group_system,1,1,1,1
+access_kz_onedrive_config_user,kz.onedrive.config user,model_kz_onedrive_config,base.group_user,1,0,0,0
+access_kz_onedrive_item_user,kz.onedrive.item user,model_kz_onedrive_item,base.group_user,1,1,1,0
+access_kz_onedrive_item_system,kz.onedrive.item system,model_kz_onedrive_item,base.group_system,1,1,1,1
+access_kz_onedrive_file_preview_wizard_user,kz.onedrive.file.preview.wizard user,model_kz_onedrive_file_preview_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_mapping_user,kz.onedrive.mapping user,model_kz_onedrive_mapping,base.group_user,1,1,1,1
+access_kz_onedrive_deletion_wizard_user,kz.onedrive.deletion.wizard user,model_kz_onedrive_deletion_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_document_share_wizard_user,kz.onedrive.document.share.wizard user,model_kz_onedrive_document_share_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_document_directory_user,kz.onedrive.document.directory user,model_kz_onedrive_document_directory,base.group_user,1,0,1,0
+access_kz_onedrive_document_directory_responsible,kz.onedrive.document.directory responsible,model_kz_onedrive_document_directory,kz_onedrive_connector.group_onedrive_responsible,1,1,1,1
+access_kz_onedrive_document_directory_system,kz.onedrive.document.directory system,model_kz_onedrive_document_directory,base.group_system,1,1,1,1
+access_kz_onedrive_directory_file_upload_wizard_user,kz.onedrive.directory.file.upload.wizard user,model_kz_onedrive_directory_file_upload_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_document_directory_tag_user,kz.onedrive.document.directory.tag user,model_kz_onedrive_document_directory_tag,base.group_user,1,1,1,1
+access_kz_onedrive_bulk_document_download_wizard_user,kz.onedrive.bulk.document.download.wizard user,model_kz_onedrive_bulk_document_download_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_change_directory_wizard_user,kz.onedrive.change.directory.wizard user,model_kz_onedrive_change_directory_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_change_tags_wizard_user,kz.onedrive.change.tags.wizard user,model_kz_onedrive_change_tags_wizard,base.group_user,1,1,1,1
+access_kz_onedrive_sync_approval_user,kz.onedrive.sync.approval user,model_kz_onedrive_sync_approval,base.group_user,1,1,1,0

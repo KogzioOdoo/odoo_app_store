@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- ===================================================== -->
+    <!-- LIST VIEW -->
+    <!-- ===================================================== -->
+
+    <record id="view_kz_onedrive_document_directory_list" model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.directory.list</field>
+        <field name="model">kz.onedrive.document.directory</field>
+
+        <field name="arch" type="xml">
+
+            <list string="Document Directories">
+
+                <field name="name"/>
+                <button
+                        name="action_open_directory"
+                        type="object"
+                        icon="fa-arrow-right"
+                        title="Open Directory"/>
+
+                <field name="parent_id"/>
+                <field name="config_id"/>
+                <field name="file_count"/>
+                <field name="subdirectory_count"/>
+                <field name="onedrive_item_id"/>
+                <field name="active"/>
+
+            </list>
+
+        </field>
+
+    </record>
+
+
+    <!-- ===================================================== -->
+    <!-- KANBAN VIEW -->
+    <!-- ===================================================== -->
+
+    <record id="view_kz_onedrive_document_directory_kanban"
+            model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.directory.kanban</field>
+        <field name="model">kz.onedrive.document.directory</field>
+
+        <field name="arch" type="xml">
+
+            <kanban class="o_kanban_small_column">
+
+                <field name="name"/>
+                <field name="file_count"/>
+                <field name="subdirectory_count"/>
+
+                <templates>
+
+                    <t t-name="card">
+
+                        <div class="oe_kanban_global_click">
+
+                            <div class="text-center mb-2">
+
+                                <i class="fa fa-folder fa-4x text-warning"/>
+
+                            </div>
+
+                            <div class="text-center">
+
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+
+                            </div>
+
+                            <div class="text-muted text-center mt-2">
+
+                                <span>
+                                    <field name="file_count"/>
+                                    Files
+                                </span>
+
+                                <span class="ms-2">
+
+                                    <field name="subdirectory_count"/>
+                                    Sub-directories
+
+                                </span>
+
+                            </div>
+
+                            <div class="text-center mt-2">
+
+                                <button
+                                        name="action_open_directory"
+                                        type="object"
+                                        class="btn btn-primary btn-sm me-1">
+                                    Open
+                                </button>
+
+                                <button
+                                        name="action_share_directory"
+                                        type="object"
+                                        class="btn btn-secondary btn-sm"
+                                        icon="fa-share-alt">
+                                    Share
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                </templates>
+
+            </kanban>
+
+        </field>
+
+    </record>
+
+
+    <!-- ===================================================== -->
+    <!-- FORM VIEW -->
+    <!-- ===================================================== -->
+
+    <record id="view_kz_onedrive_document_directory_form"
+            model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.directory.form</field>
+        <field name="model">kz.onedrive.document.directory</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Document Directory">
+
+                <header>
+
+                    <!-- Upload File -->
+                    <button
+                            name="action_upload_file"
+                            type="object"
+                            string="Upload File"
+                            class="btn-primary"
+                            icon="fa-upload"
+                            invisible="creation_state != 'created'"/>
+
+                    <!-- Share: Available only after creation -->
+                    <button
+                            name="action_share_directory"
+                            type="object"
+                            string="Share"
+                            class="btn-primary"
+                            icon="fa-share-alt"
+                            invisible="creation_state != 'created'"/>
+
+                    <!-- Creation Status -->
+                    <field
+                            name="creation_state"
+                            widget="statusbar"
+                            statusbar_visible="draft,created"/>
+
+                </header>
+
+                <sheet>
+
+                    <!-- ========================================= -->
+                    <!-- SMART BUTTONS -->
+                    <!-- ========================================= -->
+
+                    <div class="oe_button_box" name="button_box">
+
+                        <button
+                                name="action_open_files"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file">
+
+                            <field
+                                    name="file_count"
+                                    widget="statinfo"
+                                    string="Files"/>
+
+                        </button>
+                        <!-- Related Files button -->
+                        <button
+                                name="action_view_related_files"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-files-o">
+
+                            <span class="o_stat_text">
+                                Related Files
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================================= -->
+                    <!-- DIRECTORY INFORMATION -->
+                    <!-- ========================================= -->
+
+                    <group>
+
+                        <group>
+
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                            <field name="config_id"/>
+
+                            <!-- Document Scope: Responsible users and Administrators -->
+                            <field name="document_scope"
+                                   groups="base.group_system,kz_onedrive_connector.group_onedrive_responsible"
+                                   readonly="id"/>
+
+                            <!-- Document Scope: Normal users - Personal only -->
+                            <field name="document_scope"
+                                   groups="!base.group_system,!kz_onedrive_connector.group_onedrive_responsible"
+                                   readonly="1"/>
+
+                            <!-- Owner: Administrators can select the Personal owner -->
+                            <field name="owner_user_id"
+                                   groups="base.group_system"
+                                   invisible="document_scope != 'personal'"
+                                   readonly="id"/>
+
+                            <!-- Owner: Normal users see their own name, read-only -->
+                            <field name="owner_user_id"
+                                   groups="!base.group_system"
+                                   invisible="document_scope != 'personal'"
+                                   readonly="1"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+
+                        </group>
+
+                        <group>
+
+                            <field name="onedrive_item_id"/>
+                            <field name="subdirectory_count" readonly="1"/>
+                            <field name="active"/>
+
+                        </group>
+
+                    </group>
+
+
+                    <!-- ========================================= -->
+                    <!-- SUB-DIRECTORIES -->
+                    <!-- ========================================= -->
+
+                    <notebook>
+
+                        <page string="Sub-directories">
+
+                            <field name="child_ids">
+
+                                <list>
+
+                                    <field name="name"/>
+                                    <field name="file_count"/>
+                                    <field name="subdirectory_count"/>
+                                    <field name="active"/>
+
+                                    <button
+                                            name="action_open_directory"
+                                            type="object"
+                                            string="Open"
+                                            class="btn-primary"/>
+
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+
+        </field>
+
+    </record>
+
+
+    <record id="view_kz_onedrive_document_directory_search"
+            model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.directory.search</field>
+        <field name="model">kz.onedrive.document.directory</field>
+
+        <field name="arch" type="xml">
+            <search string="Document Directories">
+
+                <!-- Search Fields -->
+                <field name="name" string="Directory"/>
+                <field name="parent_id"/>
+                <field name="config_id"/>
+                <field name="onedrive_item_id" string="OneDrive Folder"/>
+                <field name="tag_ids" string="Tags"/>
+                <field name="owner_user_id" string="Document Owner"/>
+
+                <separator/>
+
+                <!-- Scope Filters -->
+                <filter
+                        name="filter_my_personal"
+                        string="My Personal Documents"
+                        domain="[
+                    ('document_scope', '=', 'personal'),
+                    ('owner_user_id', '=', uid)
+                ]"
+                />
+
+                <filter
+                        name="filter_personal"
+                        string="Personal Directories"
+                        domain="[('document_scope', '=', 'personal')]"
+                />
+
+                <filter
+                        name="filter_company"
+                        string="Company Directories"
+                        domain="[('document_scope', '=', 'company')]"
+                />
+
+                <separator/>
+
+                <!-- Active Status -->
+                <filter
+                        name="active"
+                        string="Active"
+                        domain="[('active', '=', True)]"
+                />
+
+                <filter
+                        name="inactive"
+                        string="Archived"
+                        domain="[('active', '=', False)]"
+                />
+
+                <separator/>
+
+                <!-- Creation Status -->
+                <filter
+                        name="filter_draft"
+                        string="Draft"
+                        domain="[('creation_state', '=', 'draft')]"
+                />
+
+                <filter
+                        name="filter_created"
+                        string="Created"
+                        domain="[('creation_state', '=', 'created')]"
+                />
+
+                <!-- Group By -->
+                <group>
+
+                    <filter
+                            name="group_parent"
+                            string="Parent Directory"
+                            context="{'group_by': 'parent_id'}"
+                    />
+
+                    <filter
+                            name="group_config"
+                            string="Configuration"
+                            context="{'group_by': 'config_id'}"
+                    />
+
+                    <filter
+                            name="group_scope"
+                            string="Document Scope"
+                            context="{'group_by': 'document_scope'}"
+                    />
+
+                    <filter
+                            name="group_owner"
+                            string="Document Owner"
+                            context="{'group_by': 'owner_user_id'}"
+                    />
+
+                    <filter
+                            name="group_creation_state"
+                            string="Creation Status"
+                            context="{'group_by': 'creation_state'}"
+                    />
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_kz_onedrive_document_directories"
+            model="ir.actions.act_window">
+
+        <field name="name">Document Directories</field>
+
+        <field name="res_model">kz.onedrive.document.directory</field>
+
+        <field name="view_mode">kanban,list,form</field>
+
+        <field name="domain">
+            [('parent_id', '=', False)]
+        </field>
+
+        <field
+                name="search_view_id"
+                ref="view_kz_onedrive_document_directory_search"
+        />
+
+        <!-- Default: Currently logged-in user's Personal directories -->
+        <field name="context">
+            {
+            'search_default_filter_my_personal': 1,
+            'default_document_scope': 'personal',
+            'default_owner_user_id': uid
+            }
+        </field>
+
+    </record>
+
+
+</odoo>

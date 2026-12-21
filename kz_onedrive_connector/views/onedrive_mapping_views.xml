@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- List View -->
+    <record id="view_kz_onedrive_mapping_list" model="ir.ui.view">
+        <field name="name">kz.onedrive.mapping.list</field>
+        <field name="model">kz.onedrive.mapping</field>
+        <field name="arch" type="xml">
+            <list string="OneDrive Mappings">
+                <field name="name"/>
+                <field name="config_id"/>
+                <field name="document_directory_id"/>
+                <field name="onedrive_folder_id"/>
+                <field name="onedrive_path"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Form View -->
+    <record id="view_kz_onedrive_mapping_form" model="ir.ui.view">
+        <field name="name">kz.onedrive.mapping.form</field>
+        <field name="model">kz.onedrive.mapping</field>
+        <field name="arch" type="xml">
+            <form string="OneDrive Mapping">
+                <header>
+                    <button
+                            name="action_fetch_or_create_folder"
+                            type="object"
+                            string="Fetch / Create OneDrive Folder"
+                            class="btn-primary"
+                            invisible="onedrive_folder_id"
+                    />
+
+                    <button
+                            name="action_sync_documents_to_onedrive"
+                            type="object"
+                            string="Sync Documents to OneDrive"
+                            class="btn-primary"
+                            invisible="folder_status != 'created'"
+                    />
+
+                    <field
+                            name="folder_status"
+                            widget="statusbar"
+                            statusbar_visible="not_created,created"
+                    />
+
+                    <!--                    <button-->
+                    <!--                            name="action_update_documents_to_onedrive"-->
+                    <!--                            string="Update Documents to OneDrive"-->
+                    <!--                            type="object"-->
+                    <!--                            class="btn-secondary"-->
+                    <!--                    />-->
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+
+                        <group>
+                            <field name="config_id"/>
+                            <field name="document_directory_id"
+                                   domain="['|', ('type', '=', 'folder'), ('folder_id', '=', False)]"/>
+                            <field name="company_id"/>
+                        </group>
+
+                        <group>
+                            <field name="onedrive_folder_id" readonly="1"/>
+                            <field name="onedrive_path" readonly="1"/>
+                            <field name="active"/>
+                            <field name="responsible_user_id"/>
+                        </group>
+
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_kz_onedrive_mapping" model="ir.actions.act_window">
+        <field name="name">OneDrive Mappings</field>
+        <field name="res_model">kz.onedrive.mapping</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

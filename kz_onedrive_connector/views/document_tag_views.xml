@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Document Tags Action -->
+    <record id="action_kz_document_tags" model="ir.actions.act_window">
+        <field name="name">Document Tags</field>
+        <field name="res_model">documents.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

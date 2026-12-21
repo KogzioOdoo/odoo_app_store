@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Internal employees: company documents and their own personal documents -->
+    <record id="rule_kz_onedrive_item_employee" model="ir.rule">
+        <field name="name">OneDrive: Company and Own Personal Items</field>
+        <field name="model_id" ref="model_kz_onedrive_item"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            '|',
+            ('document_scope', '=', 'company'),
+            '&amp;',
+            ('document_scope', '=', 'personal'),
+            ('owner_user_id', '=', user.id)
+            ]
+        </field>
+    </record>
+
+    <!-- System administrators: unrestricted item access -->
+    <record id="rule_kz_onedrive_item_admin" model="ir.rule">
+        <field name="name">OneDrive: Administrator Full Access</field>
+        <field name="model_id" ref="model_kz_onedrive_item"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Internal employees: read only their allowed company configuration -->
+    <record id="rule_kz_onedrive_config_employee" model="ir.rule">
+        <field name="name">
+            OneDrive Configuration: Allowed Companies
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_config"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- System administrators: unrestricted configuration access -->
+    <record id="rule_kz_onedrive_config_admin" model="ir.rule">
+        <field name="name">
+            OneDrive Configuration: Administrator Full Access
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_config"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Internal employees: only mappings they created or are responsible for -->
+    <record id="rule_kz_onedrive_mapping_employee" model="ir.rule">
+        <field name="name">
+            OneDrive Mapping: Creator or Responsible User
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_mapping"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [
+            '|',
+            ('create_uid', '=', user.id),
+            ('responsible_user_id', '=', user.id)
+            ]
+        </field>
+    </record>
+
+    <!-- System administrators: unrestricted mapping access -->
+    <record id="rule_kz_onedrive_mapping_admin" model="ir.rule">
+        <field name="name">
+            OneDrive Mapping: Administrator Full Access
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_mapping"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Internal employees: read directories in allowed companies -->
+    <record id="rule_kz_onedrive_directory_employee_read" model="ir.rule">
+        <field name="name">
+            OneDrive Directory: Employee Read Access
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_document_directory"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            '|',
+            ('document_scope', '=', 'company'),
+            '&amp;',
+            ('document_scope', '=', 'personal'),
+            ('owner_user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- OneDrive Responsible: modify directories for assigned configurations -->
+    <record id="rule_kz_onedrive_directory_responsible" model="ir.rule">
+        <field name="name">
+            OneDrive Directory: Configured Responsible User
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_document_directory"/>
+        <field name="groups"
+               eval="[(4, ref('kz_onedrive_connector.group_onedrive_responsible'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            ('config_id.responsible_user_id', '=', user.id),
+            '|',
+            ('document_scope', '=', 'company'),
+            '&amp;',
+            ('document_scope', '=', 'personal'),
+            ('owner_user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- System administrators: unrestricted directory access -->
+    <record id="rule_kz_onedrive_directory_admin" model="ir.rule">
+        <field name="name">
+            OneDrive Directory: Administrator Full Access
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_document_directory"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+
+    <!-- Employees: view approvals for documents they created
+     or Personal documents they own -->
+    <record id="rule_kz_onedrive_approval_employee" model="ir.rule">
+        <field name="name">
+            OneDrive Approval: Creator and Own Personal Documents
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_sync_approval"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            '|',
+            ('document_id.create_uid', '=', user.id),
+            '|',
+            '&amp;',
+            ('document_scope', '=', 'personal'),
+            ('document_id.owner_id', '=', user.id),
+            '&amp;',
+            ('direction', '=', 'onedrive_to_odoo'),
+            '&amp;',
+            ('document_scope', '=', 'personal'),
+            ('onedrive_item_id.owner_user_id', '=', user.id)
+            ]
+        </field>
+    </record>
+
+    <!-- OneDrive Responsible users: additionally view Company approvals
+         for configurations where they are the configured responsible user -->
+    <record id="rule_kz_onedrive_approval_responsible" model="ir.rule">
+        <field name="name">
+            OneDrive Approval: Configured Company Responsible User
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_sync_approval"/>
+        <field name="groups"
+               eval="[(4, ref('kz_onedrive_connector.group_onedrive_responsible'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            ('config_id.responsible_user_id', '=', user.id),
+            ('document_scope', '=', 'company')
+            ]
+        </field>
+    </record>
+
+    <!-- System administrators: unrestricted approval access -->
+    <record id="rule_kz_onedrive_approval_admin" model="ir.rule">
+        <field name="name">
+            OneDrive Approval: Administrator Full Access
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_sync_approval"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Internal employees: create only their own Personal directories -->
+    <record id="rule_kz_onedrive_directory_employee_create" model="ir.rule">
+        <field name="name">
+            OneDrive Directory: Employee Personal Creation
+        </field>
+        <field name="model_id" ref="model_kz_onedrive_document_directory"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">
+            [
+            ('config_id.company_id', 'in', company_ids),
+            ('document_scope', '=', 'personal'),
+            ('owner_user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

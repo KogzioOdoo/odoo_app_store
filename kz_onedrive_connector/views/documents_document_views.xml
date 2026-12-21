@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record
+            id="view_kz_onedrive_document_kanban"
+            model="ir.ui.view">
+
+        <field name="name">kz.onedrive.document.kanban</field>
+        <field name="model">documents.document</field>
+
+        <field
+                name="inherit_id"
+                ref="documents.document_view_kanban"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Add OneDrive fields to the kanban record -->
+            <xpath expr="//kanban" position="inside">
+
+                <field name="onedrive_item_id"/>
+                <field name="onedrive_sync_status"/>
+                <field name="tag_ids"/>
+
+            </xpath>
+
+            <!-- Add View / Download / Share buttons -->
+            <xpath
+                    expr="//t[@t-name='card']//div[contains(@class, 'o_kanban_record_body')]"
+                    position="after">
+
+                <!-- File actions -->
+                <div
+                        t-if="record.type.raw_value != 'folder' and record.attachment_id.raw_value"
+                        class="px-2 pt-2">
+
+                    <button
+                            name="action_view_document"
+                            type="object"
+                            string="View"
+                            class="btn btn-primary btn-sm me-1"
+                            icon="fa-eye"/>
+
+                    <button
+                            name="action_download_document"
+                            type="object"
+                            string="Download"
+                            class="btn btn-secondary btn-sm me-1"
+                            icon="fa-download"/>
+
+                    <button
+                            name="action_share_document"
+                            type="object"
+                            string="Share"
+                            class="btn btn-secondary btn-sm"
+                            icon="fa-share-alt"/>
+
+                </div>
+
+                <!-- Folder actions -->
+                <div
+                        t-if="record.type.raw_value == 'folder'"
+                        class="px-2 pt-2">
+
+                    <button
+                            name="action_download_directory"
+                            type="object"
+                            string="Download"
+                            class="btn btn-secondary btn-sm me-1"
+                            icon="fa-download"/>
+
+                    <button
+                            name="action_share_directory"
+                            type="object"
+                            string="Share"
+                            class="btn btn-secondary btn-sm"
+                            icon="fa-share-alt"/>
+
+                </div>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+    <!-- Personal Documents Files Kanban -->
+    <record id="view_kz_personal_document_kanban" model="ir.ui.view">
+        <field name="name">kz.personal.document.kanban</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+
+            <kanban class="o_kanban_small_column" create="0">
+
+                <field name="name"/>
+                <field name="type"/>
+                <field name="file_size"/>
+                <field name="write_date"/>
+                <field name="attachment_id"/>
+
+
+                <templates>
+                    <t t-name="card">
+
+                        <div class="oe_kanban_global_click">
+
+                            <!-- Folder / File Icon -->
+                            <div class="text-center mb-2">
+                                <t t-if="record.type.raw_value == 'folder'">
+                                    <i class="fa fa-folder fa-3x text-warning"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-file-o fa-3x text-muted"/>
+                                </t>
+                            </div>
+
+                            <!-- Name -->
+                            <div class="text-center">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <!-- File Details -->
+                            <t t-if="record.type.raw_value != 'folder'">
+                                <div class="text-muted text-center mt-1">
+                                    <field name="file_size"/>
+                                </div>
+                                <div class="text-muted text-center">
+                                    <field name="write_date"/>
+                                </div>
+                            </t>
+
+                            <!-- Actions -->
+                            <div class="text-center mt-2">
+
+                                <t t-if="record.type.raw_value == 'folder'">
+
+                                    <button
+                                            name="action_open_personal_folder"
+                                            type="object"
+                                            class="btn btn-primary btn-sm me-1">
+                                        Open
+                                    </button>
+
+                                    <button
+                                            name="action_share_directory"
+                                            type="object"
+                                            class="btn btn-secondary btn-sm"
+                                            icon="fa-share-alt">
+                                        Share
+                                    </button>
+
+                                </t>
+
+                                <t t-else="">
+
+                                    <t t-if="record.attachment_id.raw_value">
+
+                                        <button
+                                                name="action_view_document"
+                                                type="object"
+                                                class="btn btn-primary btn-sm me-1">
+                                            View
+                                        </button>
+
+                                        <button
+                                                name="action_download_document"
+                                                type="object"
+                                                class="btn btn-secondary btn-sm me-1">
+                                            Download
+                                        </button>
+
+                                    </t>
+
+                                    <button
+                                            name="action_share_document"
+                                            type="object"
+                                            class="btn btn-secondary btn-sm"
+                                            icon="fa-share-alt">
+                                        Share
+                                    </button>
+
+                                </t>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+                </templates>
+
+            </kanban>
+
+        </field>
+    </record>
+
+
+    <!-- Show only root-level documents and folders in Documents → All -->
+    <record id="documents.document_action" model="ir.actions.act_window">
+
+        <field name="domain">[('folder_id', '=', False)]</field>
+
+    </record>
+
+</odoo>

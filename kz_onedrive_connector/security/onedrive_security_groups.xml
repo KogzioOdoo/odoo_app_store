@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OneDrive Security Category -->
+    <record id="module_category_onedrive" model="ir.module.category">
+        <field name="name">OneDrive</field>
+        <field name="sequence">35</field>
+        <field name="parent_id" ref="base.module_category_productivity"/>
+    </record>
+
+    <!-- OneDrive Privilege -->
+    <record id="privilege_onedrive" model="res.groups.privilege">
+        <field name="name">OneDrive</field>
+        <field name="description">
+            Manage OneDrive document classification permissions.
+        </field>
+        <field name="category_id" ref="kz_onedrive_connector.module_category_onedrive"/>
+        <field name="sequence">35</field>
+    </record>
+
+    <!-- OneDrive Responsible User Group -->
+    <record id="group_onedrive_responsible" model="res.groups">
+        <field name="name">OneDrive Responsible</field>
+        <field name="privilege_id" ref="kz_onedrive_connector.privilege_onedrive"/>
+        <field name="comment">
+            Responsible for classifying OneDrive root folders as Company
+            or Personal. This group does not grant access to other users'
+            Personal documents.
+        </field>
+    </record>
+
+</odoo>

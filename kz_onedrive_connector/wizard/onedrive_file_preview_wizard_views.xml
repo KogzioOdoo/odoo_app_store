@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kz_onedrive_file_preview_wizard_form"
+            model="ir.ui.view">
+
+        <field name="name">kz.onedrive.file.preview.wizard.form</field>
+        <field name="model">kz.onedrive.file.preview.wizard</field>
+
+        <field name="arch" type="xml">
+            <form string="File Preview">
+
+                <!-- Hidden fields required by the preview widget -->
+                <field name="mime_type" invisible="1"/>
+                <field name="file_name" invisible="1"/>
+                <field name="preview_kind" invisible="1"/>
+                <field name="office_preview_url" invisible="1"/>
+
+                <!-- Full-width preview area -->
+                <div style="
+                    width: 100%;
+                    max-width: 100%;
+                    min-width: 0;
+                    margin: 0;
+                    padding: 0;
+                ">
+                    <field name="file_url"
+                           widget="onedrive_file_preview"
+                           nolabel="1"
+                           style="
+                               width: 100%;
+                               max-width: 100%;
+                               min-width: 0;
+                           "/>
+                </div>
+
+                <footer>
+                    <button string="Close"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+
+            </form>
+        </field>
+
+    </record>
+
+</odoo>

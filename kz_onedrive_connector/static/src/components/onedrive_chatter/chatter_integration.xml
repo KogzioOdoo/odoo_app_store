@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+    <t
+        t-inherit="mail.Chatter"
+        t-inherit-mode="extension"
+    >
+
+        <xpath
+            expr="//div[contains(@class, 'o-mail-Chatter-content')]"
+            position="before"
+        >
+
+            <div class="o_onedrive_chatter_panel">
+
+                <OneDriveChatter
+                    t-props="{
+                        resModel: props.threadModel,
+                        resId: props.threadId
+                    }"
+                />
+
+            </div>
+
+        </xpath>
+
+    </t>
+
+</templates>

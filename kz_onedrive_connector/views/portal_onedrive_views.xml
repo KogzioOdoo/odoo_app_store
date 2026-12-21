@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OneDrive Portal Document List -->
+    <template id="portal_onedrive_documents"
+              name="OneDrive Documents Portal">
+
+        <t t-call="portal.portal_layout">
+
+            <div class="container my-5">
+
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h2 class="mb-1">
+                            OneDrive Documents
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Access your OneDrive documents
+                        </p>
+                    </div>
+
+                    <a href="/my/home"
+                       class="btn btn-outline-secondary">
+                        <i class="fa fa-arrow-left me-1"/>
+                        Back to Home
+                    </a>
+
+                </div>
+
+                <form action="/my/onedrive"
+                      method="get">
+
+                    <input type="hidden"
+                           name="folder_id"
+                           t-att-value="folder_id or ''"/>
+
+                    <div class="row g-4">
+
+                        <!-- LEFT SIDEBAR -->
+                        <div class="col-12 col-md-3">
+
+                            <div class="card shadow-sm">
+
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-folder-open me-2"/>
+                                        Folders
+                                    </h5>
+                                </div>
+
+                                <div class="card-body p-2">
+
+                                    <!-- All Documents -->
+                                    <a href="/my/onedrive"
+                                       class="d-block p-2 rounded text-decoration-none">
+
+                                        <i class="fa fa-folder-open text-warning me-2"/>
+
+                                        <strong>
+                                            All Documents
+                                        </strong>
+
+                                    </a>
+
+                                    <hr class="my-2"/>
+
+                                    <!-- Company Folders -->
+                                    <div class="mb-2">
+
+                                        <button type="button"
+                                                class="btn btn-light w-100 d-flex justify-content-between align-items-center fw-bold p-2 border-0"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#portalCompanyFolders"
+                                                aria-expanded="false"
+                                                aria-controls="portalCompanyFolders">
+                                            <span>
+                                                <i class="fa fa-building-o text-primary me-2"/>
+                                                Company
+                                            </span>
+                                            <i class="fa fa-chevron-down"/>
+                                        </button>
+                                        <div class="collapse" id="portalCompanyFolders">
+
+                                            <t t-foreach="folder_entries"
+                                               t-as="entry">
+
+                                                <t t-if="entry['folder'].document_scope == 'company'">
+
+                                                    <a t-att-href="'/my/onedrive?folder_id=%s' % entry['folder'].id"
+                                                       class="d-block text-decoration-none text-dark py-2"
+                                                       t-att-style="'padding-left: %spx !important;' % (15 + entry['depth'] * 15)">
+
+                                                        <i class="fa fa-folder text-warning me-2"/>
+
+                                                        <t t-esc="entry['folder'].name"/>
+
+                                                    </a>
+
+                                                </t>
+
+                                            </t>
+                                        </div>
+
+                                    </div>
+
+
+                                    <hr class="my-2"/>
+
+                                    <!-- Personal Folders -->
+                                    <div>
+
+                                        <button type="button"
+                                                class="btn btn-light w-100 d-flex justify-content-between align-items-center fw-bold p-2 border-0"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#portalPersonalFolders"
+                                                aria-expanded="false"
+                                                aria-controls="portalPersonalFolders">
+                                            <span>
+                                                <i class="fa fa-user text-primary me-2"/>
+                                                Personal
+                                            </span>
+                                            <i class="fa fa-chevron-down"/>
+                                        </button>
+                                        <div class="collapse" id="portalPersonalFolders">
+
+                                            <t t-foreach="folder_entries"
+                                               t-as="entry">
+
+                                                <t t-if="entry['folder'].document_scope == 'personal'">
+
+                                                    <a t-att-href="'/my/onedrive?folder_id=%s' % entry['folder'].id"
+                                                       class="d-block text-decoration-none text-dark py-2"
+                                                       t-att-style="'padding-left: %spx !important;' % (15 + entry['depth'] * 15)">
+
+                                                        <i class="fa fa-folder text-warning me-2"/>
+
+                                                        <t t-esc="entry['folder'].name"/>
+
+                                                    </a>
+
+                                                </t>
+
+                                            </t>
+                                            <!-- Standalone Personal Files -->
+                                            <t t-if="personal_sidebar_files">
+
+                                                <div class="mt-2">
+
+                                                    <div class="fw-bold px-2 py-1 small text-muted">
+                                                        <i class="fa fa-file-text-o me-2"/>
+                                                        Personal Files
+                                                    </div>
+
+                                                    <t t-foreach="personal_sidebar_files" t-as="document">
+
+                                                        <a t-att-href="'/my/onedrive/document/%s' % document.id"
+                                                           class="d-block text-decoration-none text-dark py-2 px-2">
+
+                                                            <i class="fa fa-file-o text-primary me-2"/>
+
+                                                            <span t-att-title="document.name"
+                                                                  class="text-break">
+                                                                <t t-esc="document.name"/>
+                                                            </span>
+
+                                                        </a>
+
+                                                    </t>
+
+                                                </div>
+
+                                            </t>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Document Filters -->
+                            <div class="card shadow-sm mt-3">
+
+                                <div class="card-header">
+                                    <strong>
+                                        <i class="fa fa-filter me-2"/>
+                                        Filters
+                                    </strong>
+                                </div>
+
+                                <div class="card-body">
+                                    <label class="form-label">
+                                        Document Scope
+                                    </label>
+
+                                    <select name="scope"
+                                            class="form-select mb-3">
+
+                                        <option value=""
+                                                t-att-selected="not scope">
+                                            All Documents
+                                        </option>
+
+                                        <option value="personal"
+                                                t-att-selected="scope == 'personal'">
+                                            Personal
+                                        </option>
+
+                                        <option value="company"
+                                                t-att-selected="scope == 'company'">
+                                            Company
+                                        </option>
+
+                                    </select>
+
+                                    <label class="form-label">
+                                        Document Type
+                                    </label>
+
+                                    <select name="document_type"
+                                            class="form-select mb-3">
+
+                                        <option value="">
+                                            All Types
+                                        </option>
+
+                                        <option value="pdf"
+                                                t-att-selected="document_type == 'pdf'">
+                                            PDF
+                                        </option>
+
+                                        <option value="image"
+                                                t-att-selected="document_type == 'image'">
+                                            Images
+                                        </option>
+
+                                        <option value="document"
+                                                t-att-selected="document_type == 'document'">
+                                            Documents
+                                        </option>
+
+                                        <option value="spreadsheet"
+                                                t-att-selected="document_type == 'spreadsheet'">
+                                            Spreadsheets
+                                        </option>
+
+                                    </select>
+
+                                    <label class="form-label">
+                                        Sort By
+                                    </label>
+
+                                    <select name="sort_by"
+                                            class="form-select mb-3">
+
+                                        <option value="name"
+                                                t-att-selected="sort_by == 'name'">
+                                            Name (A-Z)
+                                        </option>
+
+                                        <option value="name_desc"
+                                                t-att-selected="sort_by == 'name_desc'">
+                                            Name (Z-A)
+                                        </option>
+
+                                        <option value="date"
+                                                t-att-selected="sort_by == 'date'">
+                                            Newest
+                                        </option>
+
+                                        <option value="date_asc"
+                                                t-att-selected="sort_by == 'date_asc'">
+                                            Oldest
+                                        </option>
+
+                                        <option value="size"
+                                                t-att-selected="sort_by == 'size'">
+                                            Largest
+                                        </option>
+
+                                        <option value="size_asc"
+                                                t-att-selected="sort_by == 'size_asc'">
+                                            Smallest
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-primary w-100 mb-2">
+
+                                        <i class="fa fa-filter me-1"/>
+                                        Apply Filters
+
+                                    </button>
+
+                                    <a href="/my/onedrive"
+                                       class="btn btn-outline-secondary w-100">
+
+                                        <i class="fa fa-refresh me-1"/>
+                                        Clear Filters
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- MAIN DOCUMENT AREA -->
+                        <div class="col-12 col-md-9">
+
+                            <!-- Search Bar -->
+                            <div class="d-flex justify-content-end mb-4">
+
+                                <div class="input-group"
+                                     style="max-width: 450px;">
+
+                                    <input type="text"
+                                           name="search"
+                                           class="form-control"
+                                           placeholder="Search documents..."
+                                           t-att-value="search_query"/>
+
+                                    <button type="submit"
+                                            class="btn btn-primary">
+
+                                        <i class="fa fa-search"/>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Current Folder -->
+                            <t t-if="selected_folder">
+
+                                <div class="d-flex align-items-center mb-4">
+
+                                    <a href="/my/onedrive"
+                                       class="text-decoration-none me-2">
+                                        All Documents
+                                    </a>
+
+                                    <i class="fa fa-angle-right mx-2"/>
+
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-folder text-warning me-2"/>
+                                        <t t-esc="selected_folder.name"/>
+                                    </h5>
+
+                                </div>
+
+                            </t>
+
+                            <!-- COMPANY SECTION -->
+                            <t t-if="scope != 'personal'">
+                                <div class="mb-5">
+
+                                    <h4 class="mb-3">
+                                        <i class="fa fa-building-o text-primary me-2"/>
+                                        Company Documents
+                                    </h4>
+
+                                    <!-- Company Folders -->
+                                    <t t-if="company_visible_folders">
+
+                                        <div class="row g-3 mb-4">
+
+                                            <t t-foreach="company_visible_folders"
+                                               t-as="folder">
+
+                                                <div class="col-12 col-sm-6 col-lg-4">
+
+                                                    <a t-att-href="'/my/onedrive?folder_id=%s' % folder.id"
+                                                       class="text-decoration-none text-dark">
+
+                                                        <div class="card h-100 shadow-sm">
+
+                                                            <div class="card-body">
+
+                                                                <i class="fa fa-folder fa-2x text-warning me-2"/>
+
+                                                                <strong>
+                                                                    <t t-esc="folder.name"/>
+                                                                </strong>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                </div>
+
+                                            </t>
+
+                                        </div>
+
+                                    </t>
+
+                                    <!-- Company Files -->
+                                    <t t-if="company_documents">
+
+                                        <div class="row g-4">
+
+                                            <t t-foreach="company_documents"
+                                               t-as="document">
+
+                                                <div class="col-12 col-sm-6 col-lg-4">
+
+                                                    <div class="card h-100 shadow-sm">
+
+                                                        <div class="card-body text-center">
+
+
+                                                            <div class="mb-3">
+
+                                                                <t t-set="mime"
+                                                                   t-value="(document.mime_type or '').lower()"/>
+                                                                <t t-set="filename"
+                                                                   t-value="(document.name or '').lower()"/>
+
+                                                                <!-- PDF -->
+                                                                <t t-if="'pdf' in mime or filename.endswith('.pdf')">
+                                                                    <i class="fa fa-file-pdf-o fa-4x text-danger"/>
+                                                                </t>
+
+                                                                <!-- Word -->
+                                                                <t t-elif="'word' in mime or 'msword' in mime or filename.endswith(('.doc', '.docx'))">
+                                                                    <i class="fa fa-file-word-o fa-4x text-primary"/>
+                                                                </t>
+
+                                                                <!-- Excel -->
+                                                                <t t-elif="'spreadsheet' in mime or 'excel' in mime or filename.endswith(('.xls', '.xlsx'))">
+                                                                    <i class="fa fa-file-excel-o fa-4x text-success"/>
+                                                                </t>
+
+                                                                <!-- PowerPoint -->
+                                                                <t t-elif="'presentation' in mime or 'powerpoint' in mime or filename.endswith(('.ppt', '.pptx'))">
+                                                                    <i class="fa fa-file-powerpoint-o fa-4x text-warning"/>
+                                                                </t>
+
+
+                                                                <!-- Image Thumbnail -->
+                                                                <t t-elif="mime.startswith('image/') or filename.endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg'))">
+
+                                                                    <img t-att-src="'/my/onedrive/document/%s/content' % document.id"
+                                                                         t-att-alt="document.name"
+                                                                         class="img-fluid rounded"
+                                                                         loading="lazy"
+                                                                         style="width: 100%; height: 160px; object-fit: contain; background-color: #f8f9fa;"
+                                                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"/>
+
+                                                                    <i class="fa fa-file-image-o fa-4x text-info"
+                                                                       style="display: none;"/>
+
+                                                                </t>
+
+
+                                                                <!-- Video -->
+                                                                <t t-elif="mime.startswith('video/') or filename.endswith(('.mp4', '.avi', '.mov', '.mkv', '.webm'))">
+                                                                    <i class="fa fa-file-video-o fa-4x text-info"/>
+                                                                </t>
+
+                                                                <!-- Audio -->
+                                                                <t t-elif="mime.startswith('audio/') or filename.endswith(('.mp3', '.wav', '.ogg', '.m4a', '.wma'))">
+                                                                    <i class="fa fa-file-audio-o fa-4x text-secondary"/>
+                                                                </t>
+
+                                                                <!-- CSV -->
+                                                                <t t-elif="'csv' in mime or filename.endswith('.csv')">
+                                                                    <i class="fa fa-file-text-o fa-4x text-success"/>
+                                                                </t>
+
+                                                                <!-- Text -->
+                                                                <t t-elif="mime.startswith('text/') or filename.endswith(('.txt', '.log'))">
+                                                                    <i class="fa fa-file-text-o fa-4x text-secondary"/>
+                                                                </t>
+
+                                                                <!-- Archives -->
+                                                                <t t-elif="filename.endswith(('.zip', '.rar', '.7z', '.tar', '.gz'))">
+                                                                    <i class="fa fa-file-archive-o fa-4x text-warning"/>
+                                                                </t>
+
+                                                                <!-- Default -->
+                                                                <t t-else="">
+                                                                    <i class="fa fa-file-o fa-4x text-primary"/>
+                                                                </t>
+
+                                                            </div>
+
+
+                                                            <h6 class="card-title text-truncate"
+                                                                t-att-title="document.name">
+
+                                                                <t t-esc="document.name"/>
+
+                                                            </h6>
+
+                                                            <div class="text-muted small mb-3">
+
+                                                                <t t-if="document.size">
+                                                                    <span>
+                                                                        <t t-esc="document.size"/>
+                                                                        bytes
+                                                                    </span>
+                                                                </t>
+
+                                                                <t t-if="document.modified_at">
+                                                                    <div>
+                                                                        Modified:
+                                                                        <t t-esc="document.modified_at"/>
+                                                                    </div>
+                                                                </t>
+
+                                                            </div>
+
+                                                            <div class="d-flex justify-content-center gap-2">
+
+                                                                <a t-att-href="'/my/onedrive/document/%s' % document.id"
+                                                                   class="btn btn-sm btn-outline-primary"
+                                                                   title="View Document">
+
+                                                                    <i class="fa fa-eye"/>
+
+                                                                </a>
+
+                                                                <a t-att-href="'/my/onedrive/document/%s/download' % document.id"
+                                                                   class="btn btn-sm btn-primary"
+                                                                   title="Download Document">
+
+                                                                    <i class="fa fa-download"/>
+
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+
+                                        <!-- Company Documents Pagination -->
+                                        <t t-if="company_pager['page_count'] > 1">
+
+                                            <nav class="mt-4 d-flex flex-column align-items-center"
+                                                 aria-label="Company documents pagination">
+
+                                                <ul class="pagination justify-content-center flex-nowrap mb-2">
+                                                    <li t-att-class="'page-item' + ('' if company_pager['has_previous'] else ' disabled')"
+                                                        style="flex-shrink: 0;">
+                                                        <a class="page-link text-nowrap px-3"
+                                                           t-att-href="company_pager['previous_url'] or '#'"
+                                                           aria-label="Previous">
+                                                            Previous
+                                                        </a>
+                                                    </li>
+
+                                                    <t t-foreach="company_pager['pages']" t-as="page">
+
+                                                        <li t-att-class="'page-item' + (' active' if page['current'] else '')">
+
+                                                            <a class="page-link"
+                                                               t-att-href="page['url']">
+                                                                <t t-esc="page['number']"/>
+                                                            </a>
+
+                                                        </li>
+
+                                                    </t>
+
+                                                    <li t-att-class="'page-item' + ('' if company_pager['has_next'] else ' disabled')"
+                                                        style="flex-shrink: 0;">
+                                                        <a class="page-link text-nowrap px-3"
+                                                           t-att-href="company_pager['next_url'] or '#'"
+                                                           aria-label="Next">
+                                                            Next
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+
+                                                <div class="text-center text-muted small">
+                                                    Showing
+                                                    <t t-esc="(company_pager['current_page'] - 1) * 12 + 1"/>
+                                                    -
+                                                    <t t-esc="min(company_pager['current_page'] * 12, company_pager['total'])"/>
+                                                    of
+                                                    <t t-esc="company_pager['total']"/>
+                                                    company documents
+                                                </div>
+
+                                            </nav>
+
+                                        </t>
+
+                                    </t>
+
+                                    <t t-if="not company_documents and not company_visible_folders">
+
+                                        <div class="alert alert-info">
+                                            <i class="fa fa-info-circle me-2"/>
+                                            No company documents are available.
+                                        </div>
+
+                                    </t>
+
+                                </div>
+                            </t>
+
+                            <hr class="my-4"/>
+
+                            <!-- PERSONAL SECTION -->
+                            <t t-if="scope != 'company'">
+                                <div class="mb-5">
+
+                                    <h4 class="mb-3">
+                                        <i class="fa fa-user text-primary me-2"/>
+                                        Personal Documents
+                                    </h4>
+
+                                    <!-- Personal Folders -->
+                                    <t t-if="personal_visible_folders">
+
+                                        <div class="row g-3 mb-4">
+
+                                            <t t-foreach="personal_visible_folders"
+                                               t-as="folder">
+
+                                                <div class="col-12 col-sm-6 col-lg-4">
+
+                                                    <a t-att-href="'/my/onedrive?folder_id=%s' % folder.id"
+                                                       class="text-decoration-none text-dark">
+
+                                                        <div class="card h-100 shadow-sm">
+
+                                                            <div class="card-body">
+
+                                                                <i class="fa fa-folder fa-2x text-warning me-2"/>
+
+                                                                <strong>
+                                                                    <t t-esc="folder.name"/>
+                                                                </strong>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                </div>
+
+                                            </t>
+
+                                        </div>
+
+                                    </t>
+
+                                    <!-- Personal Files -->
+                                    <t t-if="personal_documents">
+
+                                        <div class="row g-4">
+
+                                            <t t-foreach="personal_documents"
+                                               t-as="document">
+
+                                                <div class="col-12 col-sm-6 col-lg-4">
+
+                                                    <div class="card h-100 shadow-sm">
+
+                                                        <div class="card-body text-center">
+
+
+                                                            <div class="mb-3">
+
+                                                                <t t-set="mime"
+                                                                   t-value="(document.mime_type or '').lower()"/>
+                                                                <t t-set="filename"
+                                                                   t-value="(document.name or '').lower()"/>
+
+                                                                <!-- PDF -->
+                                                                <t t-if="'pdf' in mime or filename.endswith('.pdf')">
+                                                                    <i class="fa fa-file-pdf-o fa-4x text-danger"/>
+                                                                </t>
+
+                                                                <!-- Word -->
+                                                                <t t-elif="'word' in mime or 'msword' in mime or filename.endswith(('.doc', '.docx'))">
+                                                                    <i class="fa fa-file-word-o fa-4x text-primary"/>
+                                                                </t>
+
+                                                                <!-- Excel -->
+                                                                <t t-elif="'spreadsheet' in mime or 'excel' in mime or filename.endswith(('.xls', '.xlsx'))">
+                                                                    <i class="fa fa-file-excel-o fa-4x text-success"/>
+                                                                </t>
+
+                                                                <!-- PowerPoint -->
+                                                                <t t-elif="'presentation' in mime or 'powerpoint' in mime or filename.endswith(('.ppt', '.pptx'))">
+                                                                    <i class="fa fa-file-powerpoint-o fa-4x text-warning"/>
+                                                                </t>
+
+                                                                <!-- Images -->
+                                                                <t t-elif="mime.startswith('image/') or filename.endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg'))">
+                                                                    <i class="fa fa-file-image-o fa-4x text-info"/>
+                                                                </t>
+
+                                                                <!-- Video -->
+                                                                <t t-elif="mime.startswith('video/') or filename.endswith(('.mp4', '.avi', '.mov', '.mkv', '.webm'))">
+                                                                    <i class="fa fa-file-video-o fa-4x text-info"/>
+                                                                </t>
+
+                                                                <!-- Audio -->
+                                                                <t t-elif="mime.startswith('audio/') or filename.endswith(('.mp3', '.wav', '.ogg', '.m4a', '.wma'))">
+                                                                    <i class="fa fa-file-audio-o fa-4x text-secondary"/>
+                                                                </t>
+
+                                                                <!-- CSV -->
+                                                                <t t-elif="'csv' in mime or filename.endswith('.csv')">
+                                                                    <i class="fa fa-file-text-o fa-4x text-success"/>
+                                                                </t>
+
+                                                                <!-- Text -->
+                                                                <t t-elif="mime.startswith('text/') or filename.endswith(('.txt', '.log'))">
+                                                                    <i class="fa fa-file-text-o fa-4x text-secondary"/>
+                                                                </t>
+
+                                                                <!-- Archives -->
+                                                                <t t-elif="filename.endswith(('.zip', '.rar', '.7z', '.tar', '.gz'))">
+                                                                    <i class="fa fa-file-archive-o fa-4x text-warning"/>
+                                                                </t>
+
+                                                                <!-- Default -->
+                                                                <t t-else="">
+                                                                    <i class="fa fa-file-o fa-4x text-primary"/>
+                                                                </t>
+
+                                                            </div>
+
+
+                                                            <h6 class="card-title text-truncate"
+                                                                t-att-title="document.name">
+
+                                                                <t t-esc="document.name"/>
+
+                                                            </h6>
+
+                                                            <div class="text-muted small mb-3">
+
+                                                                <t t-if="document.size">
+                                                                    <span>
+                                                                        <t t-esc="document.size"/>
+                                                                        bytes
+                                                                    </span>
+                                                                </t>
+
+                                                                <t t-if="document.modified_at">
+                                                                    <div>
+                                                                        Modified:
+                                                                        <t t-esc="document.modified_at"/>
+                                                                    </div>
+                                                                </t>
+
+                                                            </div>
+
+                                                            <div class="d-flex justify-content-center gap-2">
+
+                                                                <a t-att-href="'/my/onedrive/document/%s' % document.id"
+                                                                   class="btn btn-sm btn-outline-primary"
+                                                                   title="View Document">
+
+                                                                    <i class="fa fa-eye"/>
+
+                                                                </a>
+
+                                                                <a t-att-href="'/my/onedrive/document/%s/download' % document.id"
+                                                                   class="btn btn-sm btn-primary"
+                                                                   title="Download Document">
+
+                                                                    <i class="fa fa-download"/>
+
+                                                                </a>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                            </t>
+
+                                        </div>
+
+                                        <!-- Personal Documents Pagination -->
+                                        <t t-if="personal_pager['page_count'] > 1">
+
+                                            <nav class="mt-4" aria-label="Personal documents pagination">
+
+                                                <ul class="pagination justify-content-center">
+
+                                                    <li t-att-class="'page-item' + ('' if personal_pager['has_previous'] else ' disabled')"
+                                                        style="flex-shrink: 0;">
+                                                        <a class="page-link text-nowrap px-3"
+                                                           t-att-href="personal_pager['previous_url'] or '#'"
+                                                           aria-label="Previous">
+                                                            Previous
+                                                        </a>
+                                                    </li>
+
+                                                    <t t-foreach="personal_pager['pages']" t-as="page">
+
+                                                        <li t-att-class="'page-item' + (' active' if page['current'] else '')">
+
+                                                            <a class="page-link"
+                                                               t-att-href="page['url']">
+                                                                <t t-esc="page['number']"/>
+                                                            </a>
+
+                                                        </li>
+
+                                                    </t>
+
+                                                    <li t-att-class="'page-item' + ('' if personal_pager['has_next'] else ' disabled')"
+                                                        style="flex-shrink: 0;">
+                                                        <a class="page-link text-nowrap px-3"
+                                                           t-att-href="personal_pager['next_url'] or '#'"
+                                                           aria-label="Next">
+                                                            Next
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+
+                                                <div class="text-center text-muted small">
+                                                    Showing
+                                                    <t t-esc="(personal_pager['current_page'] - 1) * 12 + 1"/>
+                                                    -
+                                                    <t t-esc="min(personal_pager['current_page'] * 12, personal_pager['total'])"/>
+                                                    of
+                                                    <t t-esc="personal_pager['total']"/>
+                                                    personal documents
+                                                </div>
+
+                                            </nav>
+
+                                        </t>
+
+
+                                    </t>
+
+                                    <t t-if="not personal_documents and not personal_visible_folders">
+
+                                        <div class="alert alert-light border">
+                                            <i class="fa fa-user me-2"/>
+                                            No personal documents are available.
+                                        </div>
+
+                                    </t>
+
+                                </div>
+                            </t>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </t>
+
+    </template>
+
+
+    <!-- OneDrive Document Preview -->
+
+    <!-- OneDrive Document Preview -->
+    <template id="portal_onedrive_document_preview"
+              name="OneDrive Document Preview">
+
+        <t t-call="portal.portal_layout">
+
+            <div class="container my-4">
+
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <a href="/my/onedrive"
+                       class="btn btn-outline-secondary">
+
+                        <i class="fa fa-arrow-left me-1"/>
+                        Back to Documents
+
+                    </a>
+
+                    <a t-att-href="'/my/onedrive/document/%s/download' % document.id"
+                       class="btn btn-primary">
+
+                        <i class="fa fa-download me-1"/>
+                        Download
+
+                    </a>
+
+                </div>
+
+                <!-- Document Preview -->
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h4 class="mb-0">
+                            <t t-esc="document.name"/>
+                        </h4>
+
+                    </div>
+
+                    <div class="card-body p-0"
+                         style="min-height: 600px;">
+
+                        <div class="o_onedrive_portal_preview"
+                             t-att-data-url="file_url"
+                             t-att-data-filename="file_name"
+                             t-att-data-mimetype="mime_type"
+                             t-att-data-preview-kind="preview_kind"
+                             t-att-data-office-preview-url="office_preview_url or ''"
+                             style="width:100%; height:75vh; min-height:600px; display:flex; justify-content:center; align-items:center;">
+
+                            <div class="alert alert-secondary m-4">
+                                Loading document preview...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- OneDrive Root Menu -->
+    <menuitem
+            id="menu_kz_onedrive_root"
+            name="OneDrive"
+            sequence="10"
+            web_icon="kz_onedrive_connector,static/description/icon.png"
+    />
+
+
+    <!-- OneDrive Items -->
+    <menuitem
+            id="menu_kz_onedrive_items"
+            name="OneDrive Items"
+            parent="menu_kz_onedrive_root"
+            action="action_kz_onedrive_items"
+            sequence="10"
+    />
+    <!-- =========================================
+         APPROVAL MENU
+    ========================================== -->
+
+    <menuitem
+            id="menu_kz_onedrive_sync_approvals"
+            name="Scheduled Approvals"
+            parent="menu_kz_onedrive_root"
+            action="action_kz_onedrive_sync_approvals"
+            sequence="25"
+            groups="base.group_user"
+    />
+    <!-- OneDrive Configuration -->
+    <menuitem
+            id="menu_kz_onedrive_config"
+            name="Configuration"
+            parent="menu_kz_onedrive_root"
+            action="action_kz_onedrive_config"
+            sequence="30"
+            groups="base.group_system"
+    />
+
+    <!-- Menu -->
+    <menuitem
+            id="menu_kz_onedrive_mapping"
+            name="OneDrive Mappings"
+            parent="menu_kz_onedrive_root"
+            action="action_kz_onedrive_mapping"
+            sequence="20"
+    />
+
+    <menuitem
+            id="menu_kz_onedrive_document_directories"
+            name="Document Directories"
+            parent="documents.menu_root"
+            action="action_kz_onedrive_document_directories"
+            sequence="2"
+    />
+
+    <menuitem
+            id="menu_kz_onedrive_directory_tags"
+            name="Directory Tags"
+            parent="documents.Config"
+            action="action_kz_onedrive_document_directory_tag"
+            sequence="60"/>
+
+    <menuitem
+            id="menu_kz_onedrive_document_tags"
+            name="Document Tags"
+            parent="documents.Config"
+            action="action_kz_document_tags"
+            sequence="70"/>
+
+</odoo>
