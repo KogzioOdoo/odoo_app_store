@@ -4,7 +4,7 @@
 
 {
     'name': 'OneDrive Connector',
-    'version': '19.0.1.1.2',
+    'version': '19.0.1.1.3',
     'category': 'Productivity/Documents',
     'summary': 'Integrate Microsoft OneDrive with Odoo for seamless document synchronization and management',
 
@@ -111,7 +111,9 @@ Contact: info@kogzio.com
 Website: https://www.kogzio.com/
 """,
     'author': 'Kogzio Solutions',
+    'maintainer': 'Kogzio Solutions',
     'website': 'https://www.kogzio.com/',
+    'support': 'info@kogzio.com',
     'license': 'LGPL-3',
 
     'depends': [
@@ -166,11 +168,7 @@ Website: https://www.kogzio.com/
         ],
     },
 
-    'images': [
-
-        'static/description/banner2.png',
-
-    ],
+    'images': ['static/description/banner.png'],
 
     'installable': True,
     'application': True,
