@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lost_message_list" model="ir.ui.view">
+        <field name="name">kz.lost.message.list</field>
+        <field name="model">kz.lost.message</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="state == 'failed'" decoration-muted="state == 'ignored'">
+                <field name="received_at"/>
+                <field name="subject"/>
+                <field name="sender"/>
+                <field name="company_id"/>
+                <field name="owner_id" optional="show"/>
+                <field name="attachment_count" optional="show"/>
+                <field name="pending_hours" optional="show" string="Pending Age (h)" decoration-danger="pending_hours &gt; 72"/>
+                <field name="failure_category" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'recovered'" decoration-warning="state == 'pending'" decoration-danger="state == 'failed'"/>
+                <field name="auto_status" optional="hide" widget="badge" decoration-danger="auto_status in ['conflict', 'blocked', 'limit']" decoration-warning="auto_status == 'failed'"/>
+                <field name="attempts" optional="hide"/>
+                <field name="next_retry_at" optional="hide"/>
+                <field name="destination_name" optional="show"/>
+                <field name="destination_model" optional="hide"/>
+                <field name="routed_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lost_message_form" model="ir.ui.view">
+        <field name="name">kz.lost.message.form</field>
+        <field name="model">kz.lost.message</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_route" type="object" string="Route Email" class="oe_highlight" groups="kz_lost_mail_recovery.group_manager" invisible="state != 'pending' or not company_id"/>
+                    <button name="action_route" type="object" string="Retry Routing" class="oe_highlight" groups="kz_lost_mail_recovery.group_manager" invisible="state != 'failed' or not company_id"/>
+                    <button name="action_manage" type="object" string="Manage" groups="kz_lost_mail_recovery.group_manager"/>
+                    <button name="action_open_document" type="object" string="Open Related Document" invisible="not destination_model"/>
+                    <button name="action_reply" type="object" string="Reply" groups="kz_lost_mail_recovery.group_manager"/>
+                    <button name="action_reply_all" type="object" string="Reply All" groups="kz_lost_mail_recovery.group_manager"/>
+                    <button name="action_forward" type="object" string="Forward" groups="kz_lost_mail_recovery.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,processing,recovered,failed,ignored"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_drafts" type="object" class="oe_stat_button" icon="fa-pencil" groups="kz_lost_mail_recovery.group_manager">
+                            <field name="draft_count" widget="statinfo" string="Drafts"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="company_id">Unknown company. An administrator must review and assign the company before routing.</div>
+                    <div class="alert alert-danger" role="alert" invisible="not attachment_warning"><field name="attachment_warning" nolabel="1"/></div>
+                    <div class="alert alert-warning" role="alert" invisible="not failure_guidance"><strong>What to do next: </strong><field name="failure_guidance" nolabel="1"/></div>
+                    <div class="oe_title"><label for="subject"/><h1><field name="subject"/></h1></div>
+                    <group>
+                        <group><field name="sender"/><field name="author_id"/><field name="received_at"/><field name="sent_date"/></group>
+                        <group><field name="company_id"/><field name="owner_id"/><field name="failure_category"/><field name="failure_code" invisible="not failure_code"/><field name="attempts"/><field name="attachment_count"/><field name="pending_hours" invisible="state not in ('pending', 'failed')"/><field name="destination_name" invisible="not destination_name"/></group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="not failure_reason"><field name="failure_reason" nolabel="1"/></div>
+                    <notebook>
+                        <page string="Email" name="email">
+                            <field name="body" nolabel="1"/>
+                            <group invisible="not body_plain" string="Plain Text"><field name="body_plain" nolabel="1"/></group>
+                        </page>
+                        <page string="Attachments" name="attachments">
+                            <field name="attachment_ids" readonly="1">
+                                <list create="0" edit="0" delete="0"><field name="name"/><field name="mimetype"/><field name="size"/><field name="content" filename="name"/></list>
+                                <form create="0" edit="0" delete="0">
+                                    <group><field name="name"/><field name="mimetype"/><field name="size"/><field name="checksum"/><field name="content" filename="name"/></group>
+                                    <field name="preview_html" readonly="1"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Email Details" name="details">
+                            <group>
+                                <field name="recipient_to"/><field name="recipient_cc"/><field name="recipient_bcc" groups="kz_lost_mail_recovery.group_admin"/>
+                                <field name="original_message_id"/><field name="in_reply_to"/><field name="references"/>
+                                <field name="gateway"/><field name="fetchmail_server_name" invisible="not fetchmail_server_name"/><field name="fetchmail_server_id" invisible="not fetchmail_server_id"/>
+                                <field name="mail_type"/><field name="route_subtype_id"/><field name="thread_topic"/><field name="thread_key"/>
+                                <field name="raw_is_original"/><field name="raw_filename" invisible="1"/>
+                                <field name="raw_mime" filename="raw_filename" groups="kz_lost_mail_recovery.group_admin"/>
+                            </group>
+                        </page>
+                        <page string="Original HTML" name="body_source" groups="kz_lost_mail_recovery.group_admin">
+                            <div class="text-muted">Unrendered HTML as received. It is not executed. Scripts and remote images stay out of the Email tab.</div>
+                            <field name="body_source" nolabel="1"/>
+                        </page>
+                        <page string="Drafts" name="drafts" groups="kz_lost_mail_recovery.group_manager">
+                            <field name="draft_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="composition"/>
+                                    <field name="subject"/>
+                                    <field name="author_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="write_date"/>
+                                    <button name="action_resume" type="object" string="Resume" invisible="state != 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Conversation" name="conversation">
+                            <field name="conversation_ids" readonly="1">
+                                <list create="0" edit="0" delete="0"><field name="received_at"/><field name="subject"/><field name="sender"/><field name="state" widget="badge"/></list>
+                            </field>
+                        </page>
+                        <page string="Recovery" name="recovery"><group><field name="destination_model"/><field name="destination_id"/><field name="routed_by"/><field name="routed_at"/><field name="route_mode"/><field name="recovery_hours"/><field name="recovered_message_id" groups="kz_lost_mail_recovery.group_admin"/></group></page>
+                        <page string="Automation" name="automation">
+                            <group>
+                                <group><field name="auto_status"/><field name="last_auto_check"/><field name="next_retry_at"/></group>
+                                <group><field name="auto_detail"/><field name="capture_alerted"/><field name="last_reminder"/><field name="escalated_at"/></group>
+                            </group>
+                            <div class="text-muted">Automatic checks do not consume a retry unless recovery starts. Conflicting rules or blocked destinations require review; manual routing is still available.</div>
+                        </page>
+                        <page string="History" name="history"><field name="history_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="create_date"/><field name="operation"/><field name="actor_id"/><field name="outcome"/><field name="destination_model"/></list></field></page>
+                    </notebook>
+                </sheet>
+                <chatter groups="kz_lost_mail_recovery.group_manager"/>
+            </form>
+        </field>
+    </record>
+    <record id="view_lost_message_search" model="ir.ui.view">
+        <field name="name">kz.lost.message.search</field><field name="model">kz.lost.message</field>
+        <field name="arch" type="xml"><search>
+            <field name="subject"/><field name="sender"/><field name="original_message_id"/><field name="owner_id"/><field name="company_id"/><field name="failure_code"/><field name="auto_status"/>
+            <filter name="pending" string="Unresolved" domain="[('state', 'in', ['pending', 'failed'])]"/>
+            <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+            <filter name="recovered" string="Recovered" domain="[('state', '=', 'recovered')]"/>
+            <filter name="ignored" string="Ignored" domain="[('state', '=', 'ignored')]"/>
+            <separator/>
+            <filter name="with_attachments" string="With Attachments" domain="[('attachment_count', '>', 0)]"/>
+            <filter name="auto_conflicts" string="Routing Conflicts" domain="[('state', 'in', ['pending', 'failed']), ('auto_status', '=', 'conflict')]"/>
+            <filter name="auto_blocked" string="Automation Needs Review" domain="[('state', 'in', ['pending', 'failed']), ('auto_status', 'in', ['conflict', 'blocked', 'limit'])]"/>
+            <filter name="retry_scheduled" string="Automatic Retry Eligible" domain="[('state', '=', 'failed'), ('next_retry_at', '!=', False)]"/>
+            <separator/><filter name="mine" string="Assigned to Me" domain="[('owner_id', '=', uid)]"/>
+            <filter name="unassigned" string="Unassigned" domain="[('owner_id', '=', False), ('state', 'in', ['pending', 'failed'])]"/>
+            <filter name="escalated" string="Escalated" domain="[('escalated_at', '!=', False), ('state', 'in', ['pending', 'failed'])]"/>
+            <filter name="attachment_issue" string="Attachment Warning" domain="[('attachment_warning', '!=', False)]"/>
+            <filter name="alias_rejected" string="Alias Rejected" domain="[('failure_category', '=', 'alias')]"/>
+            <filter name="mail_loop" string="Mail Loop" domain="[('failure_category', '=', 'loop')]"/>
+            <filter name="processing_error" string="Processing Error" domain="[('failure_category', '=', 'processing')]"/>
+            <filter name="fetchmail" string="Fetchmail" domain="[('fetchmail_server_id', '!=', 0)]"/>
+            <filter name="quarantine" string="Quarantine" domain="[('company_id', '=', False)]" groups="kz_lost_mail_recovery.group_admin"/>
+            <filter name="received_date" string="Received Date" date="received_at"/>
+            <group><filter name="group_state" string="Status" context="{'group_by': 'state'}"/><filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/><filter name="group_owner" string="Assigned To" context="{'group_by': 'owner_id'}"/><filter name="group_failure" string="Failure Category" context="{'group_by': 'failure_category'}"/><filter name="group_destination" string="Destination Model" context="{'group_by': 'destination_model'}"/>
+            <filter name="group_auto_status" string="Automation Status" context="{'group_by': 'auto_status'}"/>
+            <filter name="group_failure_code" string="Failure Reason" context="{'group_by': 'failure_code'}"/></group>
+        </search></field>
+    </record>
+    <record id="action_lost_messages" model="ir.actions.act_window">
+        <field name="name">Lost Messages</field><field name="res_model">kz.lost.message</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_lost_message_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No lost messages</p><p>Configure an incoming mailbox and recovery company, or ask an administrator to import an original .eml file.</p></field>
+    </record>
+    <record id="action_my_pending" model="ir.actions.act_window">
+        <field name="name">My Pending Messages</field><field name="res_model">kz.lost.message</field><field name="view_mode">list,form</field><field name="domain">[('owner_id', '=', uid), ('state', 'in', ['pending', 'failed'])]</field>
+    </record>
+    <record id="action_auto_review" model="ir.actions.act_window">
+        <field name="name">Routing Review</field>
+        <field name="res_model">kz.lost.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_lost_message_search"/>
+        <field name="domain">[('state', 'in', ['pending', 'failed']), '|', ('state', '=', 'failed'), ('auto_status', 'in', ['conflict', 'blocked', 'limit'])]</field>
+    </record>
+    <record id="view_rule_list" model="ir.ui.view"><field name="name">kz.lost.rule.list</field><field name="model">kz.lost.rule</field><field name="arch" type="xml"><list><field name="sequence"/><field name="name"/><field name="company_id"/><field name="sender_email" optional="show"/><field name="sender_domain"/><field name="subject_contains"/><field name="destination"/><field name="match_count"/><field name="skip_count"/><field name="conflict_count"/><field name="success_count"/><field name="version"/><field name="active"/></list></field></record>
+    <record id="view_rule_form" model="ir.ui.view"><field name="name">kz.lost.rule.form</field><field name="model">kz.lost.rule</field><field name="arch" type="xml"><form><header><button name="action_simulate" type="object" string="Preview Matches" invisible="not id" class="oe_highlight"/><button name="action_preview_conflicts" type="object" string="Preview Conflicts" invisible="not id or not active"/></header><sheet><div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div><group><group><field name="company_id"/><field name="active"/><field name="sequence"/><field name="match_count"/><field name="skip_count"/><field name="conflict_count"/><field name="success_count"/><field name="version"/></group><group string="Match all supplied conditions"><field name="sender_email"/><field name="sender_domain"/><field name="subject_contains"/><field name="destination"/></group></group><div class="text-muted">Only matching unresolved emails in this company are eligible. Conflicting destinations are left for manual review. Preview never changes records. Match, skip and conflict counts increase only during automatic routing. Success increases only after that route recovers the email.</div></sheet></form></field></record>
+    <record id="action_rules" model="ir.actions.act_window"><field name="name">Routing Rules</field><field name="res_model">kz.lost.rule</field><field name="view_mode">list,form</field></record>
+    <record id="view_history_list" model="ir.ui.view"><field name="name">kz.lost.history.list</field><field name="model">kz.lost.history</field><field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="create_date"/><field name="subject_snapshot"/><field name="operation"/><field name="actor_id"/><field name="company_id"/><field name="mode"/><field name="destination_model"/><field name="rule_name" optional="hide"/><field name="rule_version" optional="hide"/><field name="outcome"/></list></field></record>
+    <record id="view_history_form" model="ir.ui.view"><field name="name">kz.lost.history.form</field><field name="model">kz.lost.history</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><group><field name="subject_snapshot"/><field name="message_id"/><field name="create_date"/><field name="actor_id"/><field name="company_id"/><field name="operation"/><field name="outcome"/><field name="mode"/><field name="destination_model"/><field name="destination_id"/><field name="rule_name" invisible="not rule_name"/><field name="rule_version" invisible="not rule_name"/></group></sheet></form></field></record>
+    <record id="view_history_search" model="ir.ui.view"><field name="name">kz.lost.history.search</field><field name="model">kz.lost.history</field><field name="arch" type="xml"><search>
+        <field name="subject_snapshot"/><field name="operation"/><field name="actor_id"/><field name="company_id"/><field name="outcome"/>
+        <filter name="manual" string="Manual" domain="[('mode', '=', 'manual')]"/>
+        <filter name="bulk" string="Bulk" domain="[('mode', '=', 'bulk')]"/>
+        <filter name="automatic" string="Automatic" domain="[('mode', '=', 'automatic')]"/>
+        <separator/>
+        <filter name="created_date" string="Date" date="create_date"/>
+        <group>
+            <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+            <filter name="group_actor" string="User" context="{'group_by': 'actor_id'}"/>
+            <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+            <filter name="group_mode" string="Mode" context="{'group_by': 'mode'}"/>
+        </group>
+    </search></field></record>
+    <record id="action_history" model="ir.actions.act_window"><field name="name">Routing History</field><field name="res_model">kz.lost.history</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_history_search"/></record>
+    <record id="view_settings_list" model="ir.ui.view"><field name="name">kz.lost.settings.list</field><field name="model">kz.lost.settings</field><field name="arch" type="xml"><list><field name="company_id"/><field name="capture_enabled"/><field name="auto_route"/><field name="alert_enabled"/><field name="digest_enabled"/></list></field></record>
+    <record id="view_settings_form" model="ir.ui.view"><field name="name">kz.lost.settings.form</field><field name="model">kz.lost.settings</field><field name="arch" type="xml"><form><sheet><div class="oe_title"><h1>Recovery Configuration</h1></div><group><field name="company_id"/></group><notebook>
+        <page string="Capture"><group><field name="capture_enabled"/><field name="capture_recipients" placeholder="catchall@example.com, recovery@example.com"/><field name="quarantine_unknown"/><field name="keep_raw"/></group><div class="text-muted">Configure exact mailbox addresses after verifying native incoming mail. Capture is disabled until explicitly enabled. Ordinary alias delivery remains native. Alias rejections, mail loops and downstream processing errors for those addresses are queued as well. Keep Raw stores the exact received file when those bytes are still available.</div></page>
+        <page string="Routing"><group><field name="destination_choice_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/><field name="allow_shared_records"/><field name="auto_route"/><field name="auto_route_suggestions" invisible="not auto_route"/><field name="service_user_id"/><field name="max_attempts"/><field name="retry_delay_minutes"/><field name="last_auto_run"/><field name="last_auto_result"/></group><div class="text-muted">Automatic routing uses the selected internal user, not superuser access. Enable after testing rule previews.</div></page>
+        <page string="Notifications">
+            <group>
+                <group string="New Queue Alerts">
+                    <field name="capture_alert_enabled"/>
+                    <field name="last_capture_alert"/>
+                </group>
+                <group string="Backlog &amp; Digest">
+                    <field name="alert_enabled"/>
+                    <field name="reminder_hours"/>
+                    <field name="digest_enabled"/>
+                    <field name="digest_days" invisible="not digest_enabled"/>
+                    <field name="last_digest"/>
+                </group>
+            </group>
+            <group><field name="alert_user_ids" widget="many2many_tags"/></group>
+            <group>
+                <group string="Manager Escalation">
+                    <field name="escalation_enabled"/>
+                    <field name="escalation_hours" invisible="not escalation_enabled"/>
+                    <field name="escalation_user_ids" widget="many2many_tags" invisible="not escalation_enabled"/>
+                </group>
+                <group string="Discuss">
+                    <field name="discuss_channel_id" options="{'no_create': True}"/>
+                    <field name="discuss_notify_new"/>
+                    <field name="discuss_notify_result"/>
+                </group>
+            </group>
+            <div class="text-muted">Enable the corresponding scheduled actions in Settings. New Queue Alerts checks the unresolved queue every five minutes; actual delivery uses Odoo's outgoing email configuration. Only generic counts are included.</div>
+        </page>
+        <page string="Retention"><group><field name="retention_days"/></group><div class="text-muted">An administrator may purge resolved queue data after this period. Chatter and audit entries remain. Approve retention with the business before production use.</div></page>
+    </notebook></sheet></form></field></record>
+    <record id="action_settings" model="ir.actions.act_window"><field name="name">Configuration</field><field name="res_model">kz.lost.settings</field><field name="view_mode">list,form</field></record>
+    <record id="view_draft_list" model="ir.ui.view">
+        <field name="name">kz.lost.draft.list</field>
+        <field name="model">kz.lost.draft</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="write_date"/>
+                <field name="subject"/>
+                <field name="composition"/>
+                <field name="message_id"/>
+                <field name="author_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_draft_form" model="ir.ui.view">
+        <field name="name">kz.lost.draft.form</field>
+        <field name="model">kz.lost.draft</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_send" type="object" string="Send" class="oe_highlight" invisible="state != 'draft'" confirm="Queue this email for delivery?"/>
+                    <button name="action_save" type="object" string="Save Draft" invisible="state != 'draft'"/>
+                    <button name="action_discard" type="object" string="Discard" invisible="state != 'draft'" confirm="Discard this draft?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not attachment_note"><field name="attachment_note" nolabel="1"/></div>
+                    <group>
+                        <group>
+                            <field name="message_id" readonly="1"/>
+                            <field name="composition" readonly="1"/>
+                            <field name="author_id" readonly="1"/>
+                            <field name="sent_at" invisible="state != 'sent'"/>
+                        </group>
+                        <group>
+                            <field name="subject" readonly="state != 'draft'"/>
+                            <field name="partner_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                            <field name="recipient_emails" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="body" readonly="state != 'draft'"/>
+                    <group string="Attachments">
+                        <field name="file_ids" nolabel="1" readonly="state != 'draft'">
+                            <list editable="bottom">
+                                <field name="name"/>
+                                <field name="mimetype"/>
+                                <field name="size"/>
+                                <field name="content" filename="name"/>
+                            </list>
+                        </field>
+                    </group>
+                    <div class="text-muted">Save keeps this reply without sending it. Send queues one email to the addresses above and records it on the lost email. Company addresses are left off so the message is not captured again.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_draft_search" model="ir.ui.view">
+        <field name="name">kz.lost.draft.search</field>
+        <field name="model">kz.lost.draft</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject"/>
+                <field name="author_id"/>
+                <field name="message_id"/>
+                <filter name="open" string="Open Drafts" domain="[('state', '=', 'draft')]"/>
+                <filter name="mine" string="My Drafts" domain="[('author_id', '=', uid)]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_drafts" model="ir.actions.act_window">
+        <field name="name">Email Drafts</field>
+        <field name="res_model">kz.lost.draft</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_draft_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <record id="view_trashed_list" model="ir.ui.view">
+        <field name="name">kz.lost.trashed.list</field>
+        <field name="model">kz.lost.trashed</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="subject"/>
+                <field name="source_name"/>
+                <field name="author_id"/>
+                <field name="trashed_by"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge" decoration-muted="state == 'restored'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_trashed_form" model="ir.ui.view">
+        <field name="name">kz.lost.trashed.form</field>
+        <field name="model">kz.lost.trashed</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore to Document" class="oe_highlight" invisible="state != 'trashed'" confirm="Put this message back on the original record?" groups="kz_lost_mail_recovery.group_admin"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="subject"/>
+                        <field name="mail_message_id"/>
+                        <field name="source_name"/>
+                        <field name="source_model"/>
+                        <field name="source_res_id"/>
+                        <field name="author_id"/>
+                        <field name="company_id"/>
+                        <field name="trashed_by"/>
+                        <field name="reason"/>
+                    </group>
+                    <div class="text-muted">The message is no longer on the business record. Restore puts the same message and its attachments back. It is not resent.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_trashed" model="ir.actions.act_window">
+        <field name="name">Trashed Messages</field>
+        <field name="res_model">kz.lost.trashed</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'trashed')]</field>
+    </record>
+</odoo>

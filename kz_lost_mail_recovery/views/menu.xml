@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Lost Email Recovery" sequence="60" web_icon="kz_lost_mail_recovery,static/description/icon.png" groups="group_user"/>
+    <menuitem id="menu_inbox" name="Messages" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_messages" name="Lost Messages" parent="menu_inbox" action="action_lost_messages" sequence="10"/>
+    <menuitem id="menu_mine" name="My Pending Messages" parent="menu_inbox" action="action_my_pending" sequence="20"/>
+    <menuitem id="menu_routing_review" name="Routing Review" parent="menu_inbox" action="action_auto_review" sequence="30" groups="group_manager"/>
+    <menuitem id="menu_drafts" name="Email Drafts" parent="menu_inbox" action="action_drafts" sequence="40" groups="group_manager"/>
+    <menuitem id="menu_trashed" name="Trashed Messages" parent="menu_inbox" action="action_trashed" sequence="50" groups="group_admin"/>
+    <menuitem id="menu_reports" name="Reporting" parent="menu_root" sequence="20"/>
+    <menuitem id="menu_reporting" name="Recovery Analysis" parent="menu_reports" action="action_reporting" sequence="10"/>
+    <menuitem id="menu_history" name="Routing History" parent="menu_reports" action="action_history" sequence="20"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" groups="group_manager" sequence="30"/>
+    <menuitem id="menu_rules" name="Routing Rules" parent="menu_config" action="action_rules" groups="group_manager" sequence="10"/>
+    <menuitem id="menu_settings" name="Company Settings" parent="menu_config" action="action_settings" groups="group_admin" sequence="20"/>
+    <menuitem id="menu_reroute" name="Reroute Message" parent="menu_config" action="action_reroute" groups="group_admin" sequence="40"/>
+    <menuitem id="menu_import" name="Import Original Email" parent="menu_config" action="action_import" groups="group_admin" sequence="30"/>
+</odoo>

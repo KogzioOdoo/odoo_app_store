@@ -1,0 +1,13 @@
+<odoo noupdate="1">
+    <record id="cron_route" model="ir.cron"><field name="name">Lost Email Recovery: Automatic Routing</field><field name="model_id" ref="model_kz_lost_rule"/><field name="state">code</field><field name="code">model._cron_route()</field><field name="interval_number">5</field><field name="interval_type">minutes</field><field name="active" eval="False"/></record>
+    <record id="cron_alerts" model="ir.cron"><field name="name">Lost Email Recovery: Backlog Alerts</field><field name="model_id" ref="model_kz_lost_rule"/><field name="state">code</field><field name="code">model._cron_alerts()</field><field name="interval_number">1</field><field name="interval_type">hours</field><field name="active" eval="False"/></record>
+    <record id="cron_capture_alerts" model="ir.cron">
+        <field name="name">Lost Email Recovery: New Queue Alerts</field>
+        <field name="model_id" ref="model_kz_lost_rule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_capture_alerts()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

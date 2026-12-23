@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_report_pivot" model="ir.ui.view">
+        <field name="name">kz.lost.report.pivot</field>
+        <field name="model">kz.lost.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Recovery Analysis">
+                <field name="company_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="message_count" type="measure"/>
+                <field name="recovery_rate" type="measure"/>
+                <field name="recovery_hours" type="measure"/>
+                <field name="pending_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_report_graph" model="ir.ui.view">
+        <field name="name">kz.lost.report.graph</field>
+        <field name="model">kz.lost.report</field>
+        <field name="arch" type="xml">
+            <graph string="Recovery Analysis" type="bar">
+                <field name="state"/>
+                <field name="message_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_report_list" model="ir.ui.view">
+        <field name="name">kz.lost.report.list</field>
+        <field name="model">kz.lost.report</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="received_at"/>
+                <field name="company_id"/>
+                <field name="owner_id"/>
+                <field name="state" widget="badge"/>
+                <field name="failure_category" optional="show"/>
+                <field name="failure_code" optional="show"/>
+                <field name="route_mode" optional="show"/>
+                <field name="destination_model" optional="show"/>
+                <field name="recovery_hours" optional="show"/>
+                <field name="pending_hours" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_report_search" model="ir.ui.view">
+        <field name="name">kz.lost.report.search</field>
+        <field name="model">kz.lost.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="company_id"/>
+                <field name="owner_id"/>
+                <field name="routed_by"/>
+                <field name="destination_model"/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="recovered" string="Recovered" domain="[('state', '=', 'recovered')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="ignored" string="Ignored" domain="[('state', '=', 'ignored')]"/>
+                <separator/>
+                <filter name="manual" string="Manual and Bulk" domain="[('route_mode', 'in', ['manual', 'bulk'])]"/>
+                <filter name="automatic" string="Automatic" domain="[('route_mode', '=', 'automatic')]"/>
+                <separator/>
+                <filter name="received_date" string="Received Date" date="received_at"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_owner" string="Assigned To" context="{'group_by': 'owner_id'}"/>
+                    <filter name="group_routed_by" string="Routed By" context="{'group_by': 'routed_by'}"/>
+                    <filter name="group_destination" string="Destination Model" context="{'group_by': 'destination_model'}"/>
+                    <filter name="group_category" string="Failure Category" context="{'group_by': 'failure_category'}"/>
+                    <filter name="group_code" string="Failure Reason" context="{'group_by': 'failure_code'}"/>
+                    <filter name="group_mode" string="Routing Mode" context="{'group_by': 'route_mode'}"/>
+                    <filter name="group_received" string="Received Month" context="{'group_by': 'received_at:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_reporting" model="ir.actions.act_window">
+        <field name="name">Recovery Analysis</field>
+        <field name="res_model">kz.lost.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_report_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No statistics yet</p><p>Statistics appear once lost emails have been captured.</p></field>
+    </record>
+</odoo>

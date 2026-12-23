@@ -1,0 +1,150 @@
+<odoo>
+    <record id="category_recovery" model="ir.module.category">
+        <field name="name">Lost Email Recovery</field>
+        <field name="sequence">45</field>
+    </record>
+    <record id="privilege_recovery" model="res.groups.privilege">
+        <field name="name">Lost Email Recovery</field>
+        <field name="category_id" ref="category_recovery"/>
+        <field name="sequence">45</field>
+    </record>
+    <record id="group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_recovery"/>
+        <field name="sequence">10</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_recovery"/>
+        <field name="sequence">20</field>
+        <field name="implied_ids" eval="[(4, ref('group_user'))]"/>
+    </record>
+    <record id="group_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="privilege_recovery"/>
+        <field name="sequence">30</field>
+        <field name="implied_ids" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_admin'))]"/>
+    </record>
+
+    <record id="rule_message_company_global" model="ir.rule">
+        <field name="name">Recovery message: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_message"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_message_user" model="ir.rule">
+        <field name="name">Recovery message: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_message"/>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_message_admin" model="ir.rule">
+        <field name="name">Recovery message: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_message"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_attachment_company_global" model="ir.rule">
+        <field name="name">Recovery attachment: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_attachment"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_attachment_user" model="ir.rule">
+        <field name="name">Recovery attachment: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_attachment"/>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_attachment_admin" model="ir.rule">
+        <field name="name">Recovery attachment: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_attachment"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_history_company_global" model="ir.rule">
+        <field name="name">Recovery history: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_history"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_history_user" model="ir.rule">
+        <field name="name">Recovery history: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_history"/>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_history_admin" model="ir.rule">
+        <field name="name">Recovery history: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_history"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_settings_company" model="ir.rule">
+        <field name="name">Recovery settings: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_settings"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_rule_company" model="ir.rule">
+        <field name="name">Recovery rule: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_company_global" model="ir.rule">
+        <field name="name">Recovery statistics: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_report"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_user" model="ir.rule">
+        <field name="name">Recovery statistics: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_report"/>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_draft_company_global" model="ir.rule">
+        <field name="name">Recovery draft: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_draft"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_draft_manager" model="ir.rule">
+        <field name="name">Recovery draft: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_draft"/>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_draft_admin" model="ir.rule">
+        <field name="name">Recovery draft: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_draft"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_draft_file_company_global" model="ir.rule">
+        <field name="name">Recovery draft file: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_draft_file"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_draft_file_manager" model="ir.rule">
+        <field name="name">Recovery draft file: no quarantine</field>
+        <field name="model_id" ref="model_kz_lost_draft_file"/>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_draft_file_admin" model="ir.rule">
+        <field name="name">Recovery draft file: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_draft_file"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_trashed_company" model="ir.rule">
+        <field name="name">Trashed message: enabled companies</field>
+        <field name="model_id" ref="model_kz_lost_trashed"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_admin" model="ir.rule">
+        <field name="name">Recovery statistics: quarantine review</field>
+        <field name="model_id" ref="model_kz_lost_report"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

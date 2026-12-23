@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lost_message_user,lost.message.user,model_kz_lost_message,group_user,1,0,0,0
+access_lost_attachment_user,lost.attachment.user,model_kz_lost_attachment,group_user,1,0,0,0
+access_lost_history_user,lost.history.user,model_kz_lost_history,group_user,1,0,0,0
+access_lost_rule_manager,lost.rule.manager,model_kz_lost_rule,group_manager,1,1,1,1
+access_lost_settings_admin,lost.settings.admin,model_kz_lost_settings,group_admin,1,1,1,1
+access_lost_route_manager,lost.route.manager,model_kz_lost_route_wizard,group_manager,1,1,1,1
+access_lost_manage_manager,lost.manage.manager,model_kz_lost_manage_wizard,group_manager,1,1,1,1
+access_lost_import_admin,lost.import.admin,model_kz_lost_import_wizard,group_admin,1,1,1,1
+access_destination_choice_admin,recovery.destination.choice.admin,model_kz_lost_destination_choice,group_admin,1,0,0,0
+access_destination_choice_manager,recovery.destination.choice.manager,model_kz_lost_destination_choice,group_manager,1,0,0,0
+access_lost_report_user,lost.report.user,model_kz_lost_report,group_user,1,0,0,0
+access_lost_reroute_admin,lost.reroute.admin,model_kz_lost_reroute_wizard,group_admin,1,1,1,1
+access_lost_draft_manager,lost.draft.manager,model_kz_lost_draft,group_manager,1,1,1,1
+access_lost_draft_file_manager,lost.draft.file.manager,model_kz_lost_draft_file,group_manager,1,1,1,1
+access_lost_trashed_admin,lost.trashed.admin,model_kz_lost_trashed,group_admin,1,1,1,1
